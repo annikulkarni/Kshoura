@@ -333,5 +333,1443 @@
     "nakshatra": "Uttaraabhaadra",
     "vasara": "Guruvara",
     "dharmashastra": "Ugadi"
+  },
+  "2026-03-20": {
+    "thithi": "Dvitiya",
+    "nakshatra": "Revathi",
+    "vasara": "Friday"
+  },
+  "2026-03-21": {
+    "thithi": "Tritiya",
+    "nakshatra": "Ashwini",
+    "vasara": "Saturday"
+  },
+  "2026-03-22": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Bharani",
+    "vasara": "Sunday"
+  },
+  "2026-03-23": {
+    "thithi": "Panchami",
+    "nakshatra": "Kruttika",
+    "vasara": "Monday"
+  },
+  "2026-03-24": {
+    "thithi": "Shashthi",
+    "nakshatra": "Rohini",
+    "vasara": "Tuesday"
+  },
+  "2026-03-25": {
+    "thithi": "Saptami",
+    "nakshatra": "Mrugashira",
+    "vasara": "Wednesday"
+  },
+  "2026-03-26": {
+    "thithi": "Ashtami",
+    "nakshatra": "Ardhraa",
+    "vasara": "Thursday"
+  },
+  "2026-03-27": {
+    "thithi": "Navami",
+    "nakshatra": "Punarvasu",
+    "vasara": "Friday",
+    "dharmashastra": "Guru Pushya Yoga"
+  },
+  "2026-03-28": {
+    "thithi": "Dashami",
+    "nakshatra": "Pushya",
+    "vasara": "Saturday"
+  },
+  "2026-03-29": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Ashlesha",
+    "vasara": "Sunday"
+  },
+  "2026-03-30": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Magha",
+    "vasara": "Monday"
+  },
+  "2026-03-31": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Poorvaphalguni",
+    "vasara": "Tuesday"
+  },
+  "2026-04-01": {
+    "thithi": "Chaturdashi",
+    "nakshatra": "Uttaraphalguni",
+    "vasara": "Wednesday"
+  },
+  "2026-04-02": {
+    "thithi": "Hunnime",
+    "nakshatra": "Hasta",
+    "vasara": "Thursday"
+  },
+  "2026-04-03": {
+    "thithi": "Prathama",
+    "nakshatra": "Chittaa",
+    "vasara": "Friday"
+  },
+  "2026-04-04": {
+    "thithi": "Dvitiya",
+    "nakshatra": "Swaati",
+    "vasara": "Saturday"
+  },
+  "2026-04-05": {
+    "thithi": "Tritiya",
+    "nakshatra": "Vishaaka",
+    "vasara": "Sunday"
+  },
+  "2026-04-06": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Anuradha",
+    "vasara": "Monday"
+  },
+  "2026-04-07": {
+    "thithi": "Panchami",
+    "nakshatra": "Jyeshtha",
+    "vasara": "Tuesday"
+  },
+  "2026-04-08": {
+    "thithi": "Shashthi",
+    "nakshatra": "Moola",
+    "vasara": "Wednesday"
+  },
+  "2026-04-09": {
+    "thithi": "Saptami",
+    "nakshatra": "Purvaashadha",
+    "vasara": "Thursday"
+  },
+  "2026-04-10": {
+    "thithi": "Ashtami",
+    "nakshatra": "Purvaashadha",
+    "vasara": "Friday"
+  },
+  "2026-04-11": {
+    "thithi": "Navami",
+    "nakshatra": "Uttaraashadha",
+    "vasara": "Saturday"
+  },
+  "2026-04-12": {
+    "thithi": "Dashami",
+    "nakshatra": "Shravana",
+    "vasara": "Sunday"
+  },
+  "2026-04-13": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Dhanishtha",
+    "vasara": "Monday"
+  },
+  "2026-04-14": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Shatabisha",
+    "vasara": "Tuesday"
+  },
+  "2026-04-15": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Purvaabhaadra",
+    "vasara": "Wednesday"
+  },
+  "2026-04-16": {
+    "thithi": "Chaturdashi",
+    "nakshatra": "Uttaraabhaadra",
+    "vasara": "Thursday"
+  },
+  "2026-04-17": {
+    "thithi": "Amavasya",
+    "nakshatra": "Revathi",
+    "vasara": "Friday"
+  },
+  "2026-04-18": {
+    "thithi": "Prathama",
+    "nakshatra": "Ashwini",
+    "vasara": "Saturday"
+  },
+  "2026-04-19": {
+    "thithi": "Dvitiya",
+    "nakshatra": "Bharani",
+    "vasara": "Sunday"
+  },
+  "2026-04-20": {
+    "thithi": "Tritiya",
+    "nakshatra": "Kruttika",
+    "vasara": "Monday"
+  },
+  "2026-04-21": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Rohini",
+    "vasara": "Tuesday"
+  },
+  "2026-04-22": {
+    "thithi": "Panchami",
+    "nakshatra": "Ardhraa",
+    "vasara": "Wednesday"
+  },
+  "2026-04-23": {
+    "thithi": "Saptami",
+    "nakshatra": "Punarvasu",
+    "vasara": "Thursday"
+  },
+  "2026-04-24": {
+    "thithi": "Ashtami",
+    "nakshatra": "Pushya",
+    "vasara": "Friday"
+  },
+  "2026-04-25": {
+    "thithi": "Navami",
+    "nakshatra": "Ashlesha",
+    "vasara": "Saturday"
+  },
+  "2026-04-26": {
+    "thithi": "Dashami",
+    "nakshatra": "Magha",
+    "vasara": "Sunday"
+  },
+  "2026-04-27": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Poorvaphalguni",
+    "vasara": "Monday"
+  },
+  "2026-04-28": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Uttaraphalguni",
+    "vasara": "Tuesday"
+  },
+  "2026-04-29": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Hasta",
+    "vasara": "Wednesday"
+  },
+  "2026-04-30": {
+    "thithi": "Chaturdashi",
+    "nakshatra": "Chittaa",
+    "vasara": "Thursday"
+  },
+  "2026-05-01": {
+    "thithi": "Hunnime",
+    "nakshatra": "Swaati",
+    "vasara": "Friday"
+  },
+  "2026-05-02": {
+    "thithi": "Prathama",
+    "nakshatra": "Vishaaka",
+    "vasara": "Saturday"
+  },
+  "2026-05-03": {
+    "thithi": "Dvitiya",
+    "nakshatra": "Anuradha",
+    "vasara": "Sunday"
+  },
+  "2026-05-04": {
+    "thithi": "Tritiya",
+    "nakshatra": "Anuradha",
+    "vasara": "Monday"
+  },
+  "2026-05-05": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Jyeshtha",
+    "vasara": "Tuesday"
+  },
+  "2026-05-06": {
+    "thithi": "Panchami",
+    "nakshatra": "Moola",
+    "vasara": "Wednesday"
+  },
+  "2026-05-07": {
+    "thithi": "Panchami",
+    "nakshatra": "Purvaashadha",
+    "vasara": "Thursday"
+  },
+  "2026-05-08": {
+    "thithi": "Shashthi",
+    "nakshatra": "Uttaraashadha",
+    "vasara": "Friday"
+  },
+  "2026-05-09": {
+    "thithi": "Saptami",
+    "nakshatra": "Shravana",
+    "vasara": "Saturday"
+  },
+  "2026-05-10": {
+    "thithi": "Ashtami",
+    "nakshatra": "Dhanishtha",
+    "vasara": "Sunday"
+  },
+  "2026-05-11": {
+    "thithi": "Navami",
+    "nakshatra": "Shatabisha",
+    "vasara": "Monday"
+  },
+  "2026-05-12": {
+    "thithi": "Dashami",
+    "nakshatra": "Purvaabhaadra",
+    "vasara": "Tuesday"
+  },
+  "2026-05-13": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Uttaraabhaadra",
+    "vasara": "Wednesday"
+  },
+  "2026-05-14": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Revathi",
+    "vasara": "Thursday"
+  },
+  "2026-05-15": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Ashwini",
+    "vasara": "Friday"
+  },
+  "2026-05-16": {
+    "thithi": "Amavasya",
+    "nakshatra": "Bharani",
+    "vasara": "Saturday"
+  },
+  "2026-05-17": {
+    "thithi": "Prathama",
+    "nakshatra": "Kruttika",
+    "vasara": "Sunday"
+  },
+  "2026-05-18": {
+    "thithi": "Dvitiya",
+    "nakshatra": "Rohini",
+    "vasara": "Monday"
+  },
+  "2026-05-19": {
+    "thithi": "Tritiya",
+    "nakshatra": "Mrugashira",
+    "vasara": "Tuesday"
+  },
+  "2026-05-20": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Ardhraa",
+    "vasara": "Wednesday"
+  },
+  "2026-05-21": {
+    "thithi": "Panchami",
+    "nakshatra": "Punarvasu",
+    "vasara": "Thursday"
+  },
+  "2026-05-22": {
+    "thithi": "Shashthi",
+    "nakshatra": "Pushya",
+    "vasara": "Friday"
+  },
+  "2026-05-23": {
+    "thithi": "Saptami",
+    "nakshatra": "Ashlesha",
+    "vasara": "Saturday"
+  },
+  "2026-05-24": {
+    "thithi": "Ashtami",
+    "nakshatra": "Magha",
+    "vasara": "Sunday"
+  },
+  "2026-05-25": {
+    "thithi": "Navami",
+    "nakshatra": "Poorvaphalguni",
+    "vasara": "Monday"
+  },
+  "2026-05-26": {
+    "thithi": "Dashami",
+    "nakshatra": "Uttaraphalguni",
+    "vasara": "Tuesday"
+  },
+  "2026-05-27": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Hasta",
+    "vasara": "Wednesday"
+  },
+  "2026-05-28": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Chittaa",
+    "vasara": "Thursday"
+  },
+  "2026-05-29": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Swaati",
+    "vasara": "Friday"
+  },
+  "2026-05-30": {
+    "thithi": "Chaturdashi",
+    "nakshatra": "Vishaaka",
+    "vasara": "Saturday"
+  },
+  "2026-05-31": {
+    "thithi": "Hunnime",
+    "nakshatra": "Anuradha",
+    "vasara": "Sunday"
+  },
+  "2026-06-01": {
+    "thithi": "Prathama",
+    "nakshatra": "Jyeshtha",
+    "vasara": "Monday"
+  },
+  "2026-06-02": {
+    "thithi": "Dvitiya",
+    "nakshatra": "Moola",
+    "vasara": "Tuesday"
+  },
+  "2026-06-03": {
+    "thithi": "Tritiya",
+    "nakshatra": "Purvaashadha",
+    "vasara": "Wednesday"
+  },
+  "2026-06-04": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Uttaraashadha",
+    "vasara": "Thursday"
+  },
+  "2026-06-05": {
+    "thithi": "Panchami",
+    "nakshatra": "Shravana",
+    "vasara": "Friday"
+  },
+  "2026-06-06": {
+    "thithi": "Shashthi",
+    "nakshatra": "Dhanishtha",
+    "vasara": "Saturday"
+  },
+  "2026-06-07": {
+    "thithi": "Saptami",
+    "nakshatra": "Shatabisha",
+    "vasara": "Sunday"
+  },
+  "2026-06-08": {
+    "thithi": "Ashtami",
+    "nakshatra": "Purvaabhaadra",
+    "vasara": "Monday"
+  },
+  "2026-06-09": {
+    "thithi": "Navami",
+    "nakshatra": "Uttaraabhaadra",
+    "vasara": "Tuesday"
+  },
+  "2026-06-10": {
+    "thithi": "Dashami",
+    "nakshatra": "Revathi",
+    "vasara": "Wednesday"
+  },
+  "2026-06-11": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Ashwini",
+    "vasara": "Thursday"
+  },
+  "2026-06-12": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Bharani",
+    "vasara": "Friday"
+  },
+  "2026-06-13": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Kruttika",
+    "vasara": "Saturday"
+  },
+  "2026-06-14": {
+    "thithi": "Chaturdashi",
+    "nakshatra": "Rohini",
+    "vasara": "Sunday"
+  },
+  "2026-06-15": {
+    "thithi": "Amavasya",
+    "nakshatra": "Mrugashira",
+    "vasara": "Monday"
+  },
+  "2026-06-16": {
+    "thithi": "Prathama",
+    "nakshatra": "Ardhraa",
+    "vasara": "Tuesday"
+  },
+  "2026-06-17": {
+    "thithi": "Tritiya",
+    "nakshatra": "Punarvasu",
+    "vasara": "Wednesday"
+  },
+  "2026-06-18": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Pushya",
+    "vasara": "Thursday",
+    "dharmashastra": "Guru Pushya Yoga"
+  },
+  "2026-06-19": {
+    "thithi": "Panchami",
+    "nakshatra": "Ashlesha",
+    "vasara": "Friday"
+  },
+  "2026-06-20": {
+    "thithi": "Shashthi",
+    "nakshatra": "Magha",
+    "vasara": "Saturday"
+  },
+  "2026-06-21": {
+    "thithi": "Saptami",
+    "nakshatra": "Poorvaphalguni",
+    "vasara": "Sunday"
+  },
+  "2026-06-22": {
+    "thithi": "Ashtami",
+    "nakshatra": "Uttaraphalguni",
+    "vasara": "Monday"
+  },
+  "2026-06-23": {
+    "thithi": "Navami",
+    "nakshatra": "Hasta",
+    "vasara": "Tuesday"
+  },
+  "2026-06-24": {
+    "thithi": "Dashami",
+    "nakshatra": "Chittaa",
+    "vasara": "Wednesday"
+  },
+  "2026-06-25": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Swaati",
+    "vasara": "Thursday"
+  },
+  "2026-06-26": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Vishaaka",
+    "vasara": "Friday"
+  },
+  "2026-06-27": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Anuradha",
+    "vasara": "Saturday"
+  },
+  "2026-06-28": {
+    "thithi": "Chaturdashi",
+    "nakshatra": "Jyeshtha",
+    "vasara": "Sunday"
+  },
+  "2026-06-29": {
+    "thithi": "Hunnime",
+    "nakshatra": "Moola",
+    "vasara": "Monday"
+  },
+  "2026-06-30": {
+    "thithi": "Prathama",
+    "nakshatra": "Purvaashadha",
+    "vasara": "Tuesday"
+  },
+  "2026-07-01": {
+    "thithi": "Prathama",
+    "nakshatra": "Purvaashadha",
+    "vasara": "Wednesday"
+  },
+  "2026-07-02": {
+    "thithi": "Dvitiya",
+    "nakshatra": "Uttaraashadha",
+    "vasara": "Thursday"
+  },
+  "2026-07-03": {
+    "thithi": "Tritiya",
+    "nakshatra": "Shravana",
+    "vasara": "Friday"
+  },
+  "2026-07-04": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Dhanishtha",
+    "vasara": "Saturday"
+  },
+  "2026-07-05": {
+    "thithi": "Panchami",
+    "nakshatra": "Shatabisha",
+    "vasara": "Sunday"
+  },
+  "2026-07-06": {
+    "thithi": "Shashthi",
+    "nakshatra": "Purvaabhaadra",
+    "vasara": "Monday"
+  },
+  "2026-07-07": {
+    "thithi": "Saptami",
+    "nakshatra": "Uttaraabhaadra",
+    "vasara": "Tuesday"
+  },
+  "2026-07-08": {
+    "thithi": "Ashtami",
+    "nakshatra": "Revathi",
+    "vasara": "Wednesday"
+  },
+  "2026-07-09": {
+    "thithi": "Dashami",
+    "nakshatra": "Ashwini",
+    "vasara": "Thursday"
+  },
+  "2026-07-10": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Bharani",
+    "vasara": "Friday"
+  },
+  "2026-07-11": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Kruttika",
+    "vasara": "Saturday"
+  },
+  "2026-07-12": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Rohini",
+    "vasara": "Sunday"
+  },
+  "2026-07-13": {
+    "thithi": "Chaturdashi",
+    "nakshatra": "Ardhraa",
+    "vasara": "Monday"
+  },
+  "2026-07-14": {
+    "thithi": "Amavasya",
+    "nakshatra": "Punarvasu",
+    "vasara": "Tuesday"
+  },
+  "2026-07-15": {
+    "thithi": "Prathama",
+    "nakshatra": "Pushya",
+    "vasara": "Wednesday"
+  },
+  "2026-07-16": {
+    "thithi": "Dvitiya",
+    "nakshatra": "Ashlesha",
+    "vasara": "Thursday"
+  },
+  "2026-07-17": {
+    "thithi": "Tritiya",
+    "nakshatra": "Magha",
+    "vasara": "Friday"
+  },
+  "2026-07-18": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Poorvaphalguni",
+    "vasara": "Saturday"
+  },
+  "2026-07-19": {
+    "thithi": "Panchami",
+    "nakshatra": "Uttaraphalguni",
+    "vasara": "Sunday"
+  },
+  "2026-07-20": {
+    "thithi": "Shashthi",
+    "nakshatra": "Hasta",
+    "vasara": "Monday"
+  },
+  "2026-07-21": {
+    "thithi": "Saptami",
+    "nakshatra": "Chittaa",
+    "vasara": "Tuesday"
+  },
+  "2026-07-22": {
+    "thithi": "Ashtami",
+    "nakshatra": "Swaati",
+    "vasara": "Wednesday"
+  },
+  "2026-07-23": {
+    "thithi": "Navami",
+    "nakshatra": "Vishaaka",
+    "vasara": "Thursday"
+  },
+  "2026-07-24": {
+    "thithi": "Dashami",
+    "nakshatra": "Anuradha",
+    "vasara": "Friday"
+  },
+  "2026-07-25": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Anuradha",
+    "vasara": "Saturday"
+  },
+  "2026-07-26": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Jyeshtha",
+    "vasara": "Sunday"
+  },
+  "2026-07-27": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Moola",
+    "vasara": "Monday"
+  },
+  "2026-07-28": {
+    "thithi": "Chaturdashi",
+    "nakshatra": "Purvaashadha",
+    "vasara": "Tuesday"
+  },
+  "2026-07-29": {
+    "thithi": "Hunnime",
+    "nakshatra": "Uttaraashadha",
+    "vasara": "Wednesday"
+  },
+  "2026-07-30": {
+    "thithi": "Prathama",
+    "nakshatra": "Shravana",
+    "vasara": "Thursday"
+  },
+  "2026-07-31": {
+    "thithi": "Dvitiya",
+    "nakshatra": "Dhanishtha",
+    "vasara": "Friday"
+  },
+  "2026-08-01": {
+    "thithi": "Tritiya",
+    "nakshatra": "Shatabisha",
+    "vasara": "Saturday"
+  },
+  "2026-08-02": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Purvaabhaadra",
+    "vasara": "Sunday"
+  },
+  "2026-08-03": {
+    "thithi": "Panchami",
+    "nakshatra": "Uttaraabhaadra",
+    "vasara": "Monday"
+  },
+  "2026-08-04": {
+    "thithi": "Shashthi",
+    "nakshatra": "Revathi",
+    "vasara": "Tuesday"
+  },
+  "2026-08-05": {
+    "thithi": "Saptami",
+    "nakshatra": "Ashwini",
+    "vasara": "Wednesday"
+  },
+  "2026-08-06": {
+    "thithi": "Ashtami",
+    "nakshatra": "Bharani",
+    "vasara": "Thursday"
+  },
+  "2026-08-07": {
+    "thithi": "Navami",
+    "nakshatra": "Kruttika",
+    "vasara": "Friday"
+  },
+  "2026-08-08": {
+    "thithi": "Dashami",
+    "nakshatra": "Rohini",
+    "vasara": "Saturday"
+  },
+  "2026-08-09": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Mrugashira",
+    "vasara": "Sunday"
+  },
+  "2026-08-10": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Ardhraa",
+    "vasara": "Monday"
+  },
+  "2026-08-11": {
+    "thithi": "Chaturdashi",
+    "nakshatra": "Punarvasu",
+    "vasara": "Tuesday"
+  },
+  "2026-08-12": {
+    "thithi": "Amavasya",
+    "nakshatra": "Pushya",
+    "vasara": "Wednesday"
+  },
+  "2026-08-13": {
+    "thithi": "Prathama",
+    "nakshatra": "Ashlesha",
+    "vasara": "Thursday"
+  },
+  "2026-08-14": {
+    "thithi": "Dvitiya",
+    "nakshatra": "Magha",
+    "vasara": "Friday"
+  },
+  "2026-08-15": {
+    "thithi": "Tritiya",
+    "nakshatra": "Poorvaphalguni",
+    "vasara": "Saturday"
+  },
+  "2026-08-16": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Uttaraphalguni",
+    "vasara": "Sunday"
+  },
+  "2026-08-17": {
+    "thithi": "Panchami",
+    "nakshatra": "Hasta",
+    "vasara": "Monday"
+  },
+  "2026-08-18": {
+    "thithi": "Shashthi",
+    "nakshatra": "Chittaa",
+    "vasara": "Tuesday"
+  },
+  "2026-08-19": {
+    "thithi": "Saptami",
+    "nakshatra": "Swaati",
+    "vasara": "Wednesday"
+  },
+  "2026-08-20": {
+    "thithi": "Ashtami",
+    "nakshatra": "Vishaaka",
+    "vasara": "Thursday"
+  },
+  "2026-08-21": {
+    "thithi": "Navami",
+    "nakshatra": "Anuradha",
+    "vasara": "Friday"
+  },
+  "2026-08-22": {
+    "thithi": "Dashami",
+    "nakshatra": "Jyeshtha",
+    "vasara": "Saturday"
+  },
+  "2026-08-23": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Moola",
+    "vasara": "Sunday"
+  },
+  "2026-08-24": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Purvaashadha",
+    "vasara": "Monday"
+  },
+  "2026-08-25": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Uttaraashadha",
+    "vasara": "Tuesday"
+  },
+  "2026-08-26": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Shravana",
+    "vasara": "Wednesday"
+  },
+  "2026-08-27": {
+    "thithi": "Chaturdashi",
+    "nakshatra": "Dhanishtha",
+    "vasara": "Thursday"
+  },
+  "2026-08-28": {
+    "thithi": "Hunnime",
+    "nakshatra": "Shatabisha",
+    "vasara": "Friday"
+  },
+  "2026-08-29": {
+    "thithi": "Prathama",
+    "nakshatra": "Purvaabhaadra",
+    "vasara": "Saturday"
+  },
+  "2026-08-30": {
+    "thithi": "Dvitiya",
+    "nakshatra": "Uttaraabhaadra",
+    "vasara": "Sunday"
+  },
+  "2026-08-31": {
+    "thithi": "Tritiya",
+    "nakshatra": "Revathi",
+    "vasara": "Monday"
+  },
+  "2026-09-01": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Ashwini",
+    "vasara": "Tuesday"
+  },
+  "2026-09-02": {
+    "thithi": "Shashthi",
+    "nakshatra": "Bharani",
+    "vasara": "Wednesday"
+  },
+  "2026-09-03": {
+    "thithi": "Saptami",
+    "nakshatra": "Kruttika",
+    "vasara": "Thursday"
+  },
+  "2026-09-04": {
+    "thithi": "Ashtami",
+    "nakshatra": "Rohini",
+    "vasara": "Friday"
+  },
+  "2026-09-05": {
+    "thithi": "Navami",
+    "nakshatra": "Mrugashira",
+    "vasara": "Saturday"
+  },
+  "2026-09-06": {
+    "thithi": "Dashami",
+    "nakshatra": "Ardhraa",
+    "vasara": "Sunday"
+  },
+  "2026-09-07": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Punarvasu",
+    "vasara": "Monday"
+  },
+  "2026-09-08": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Pushya",
+    "vasara": "Tuesday"
+  },
+  "2026-09-09": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Ashlesha",
+    "vasara": "Wednesday"
+  },
+  "2026-09-10": {
+    "thithi": "Chaturdashi",
+    "nakshatra": "Magha",
+    "vasara": "Thursday"
+  },
+  "2026-09-11": {
+    "thithi": "Amavasya",
+    "nakshatra": "Poorvaphalguni",
+    "vasara": "Friday"
+  },
+  "2026-09-12": {
+    "thithi": "Prathama",
+    "nakshatra": "Uttaraphalguni",
+    "vasara": "Saturday"
+  },
+  "2026-09-13": {
+    "thithi": "Dvitiya",
+    "nakshatra": "Hasta",
+    "vasara": "Sunday"
+  },
+  "2026-09-14": {
+    "thithi": "Tritiya",
+    "nakshatra": "Chittaa",
+    "vasara": "Monday"
+  },
+  "2026-09-15": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Swaati",
+    "vasara": "Tuesday"
+  },
+  "2026-09-16": {
+    "thithi": "Panchami",
+    "nakshatra": "Vishaaka",
+    "vasara": "Wednesday"
+  },
+  "2026-09-17": {
+    "thithi": "Shashthi",
+    "nakshatra": "Anuradha",
+    "vasara": "Thursday"
+  },
+  "2026-09-18": {
+    "thithi": "Saptami",
+    "nakshatra": "Jyeshtha",
+    "vasara": "Friday"
+  },
+  "2026-09-19": {
+    "thithi": "Ashtami",
+    "nakshatra": "Moola",
+    "vasara": "Saturday"
+  },
+  "2026-09-20": {
+    "thithi": "Navami",
+    "nakshatra": "Purvaashadha",
+    "vasara": "Sunday"
+  },
+  "2026-09-21": {
+    "thithi": "Dashami",
+    "nakshatra": "Uttaraashadha",
+    "vasara": "Monday"
+  },
+  "2026-09-22": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Shravana",
+    "vasara": "Tuesday"
+  },
+  "2026-09-23": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Shravana",
+    "vasara": "Wednesday"
+  },
+  "2026-09-24": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Dhanishtha",
+    "vasara": "Thursday"
+  },
+  "2026-09-25": {
+    "thithi": "Chaturdashi",
+    "nakshatra": "Shatabisha",
+    "vasara": "Friday"
+  },
+  "2026-09-26": {
+    "thithi": "Hunnime",
+    "nakshatra": "Purvaabhaadra",
+    "vasara": "Saturday"
+  },
+  "2026-09-27": {
+    "thithi": "Prathama",
+    "nakshatra": "Uttaraabhaadra",
+    "vasara": "Sunday"
+  },
+  "2026-09-28": {
+    "thithi": "Dvitiya",
+    "nakshatra": "Revathi",
+    "vasara": "Monday"
+  },
+  "2026-09-29": {
+    "thithi": "Tritiya",
+    "nakshatra": "Ashwini",
+    "vasara": "Tuesday"
+  },
+  "2026-09-30": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Bharani",
+    "vasara": "Wednesday"
+  },
+  "2026-10-01": {
+    "thithi": "Panchami",
+    "nakshatra": "Kruttika",
+    "vasara": "Thursday"
+  },
+  "2026-10-02": {
+    "thithi": "Shashthi",
+    "nakshatra": "Rohini",
+    "vasara": "Friday"
+  },
+  "2026-10-03": {
+    "thithi": "Saptami",
+    "nakshatra": "Ardhraa",
+    "vasara": "Saturday"
+  },
+  "2026-10-04": {
+    "thithi": "Ashtami",
+    "nakshatra": "Punarvasu",
+    "vasara": "Sunday"
+  },
+  "2026-10-05": {
+    "thithi": "Dashami",
+    "nakshatra": "Pushya",
+    "vasara": "Monday"
+  },
+  "2026-10-06": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Ashlesha",
+    "vasara": "Tuesday"
+  },
+  "2026-10-07": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Magha",
+    "vasara": "Wednesday"
+  },
+  "2026-10-08": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Poorvaphalguni",
+    "vasara": "Thursday"
+  },
+  "2026-10-09": {
+    "thithi": "Chaturdashi",
+    "nakshatra": "Uttaraphalguni",
+    "vasara": "Friday"
+  },
+  "2026-10-10": {
+    "thithi": "Amavasya",
+    "nakshatra": "Hasta",
+    "vasara": "Saturday"
+  },
+  "2026-10-11": {
+    "thithi": "Prathama",
+    "nakshatra": "Chittaa",
+    "vasara": "Sunday"
+  },
+  "2026-10-12": {
+    "thithi": "Dvitiya",
+    "nakshatra": "Swaati",
+    "vasara": "Monday"
+  },
+  "2026-10-13": {
+    "thithi": "Tritiya",
+    "nakshatra": "Vishaaka",
+    "vasara": "Tuesday"
+  },
+  "2026-10-14": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Anuradha",
+    "vasara": "Wednesday"
+  },
+  "2026-10-15": {
+    "thithi": "Panchami",
+    "nakshatra": "Jyeshtha",
+    "vasara": "Thursday"
+  },
+  "2026-10-16": {
+    "thithi": "Shashthi",
+    "nakshatra": "Jyeshtha",
+    "vasara": "Friday"
+  },
+  "2026-10-17": {
+    "thithi": "Saptami",
+    "nakshatra": "Moola",
+    "vasara": "Saturday"
+  },
+  "2026-10-18": {
+    "thithi": "Ashtami",
+    "nakshatra": "Purvaashadha",
+    "vasara": "Sunday"
+  },
+  "2026-10-19": {
+    "thithi": "Ashtami",
+    "nakshatra": "Uttaraashadha",
+    "vasara": "Monday"
+  },
+  "2026-10-20": {
+    "thithi": "Navami",
+    "nakshatra": "Shravana",
+    "vasara": "Tuesday"
+  },
+  "2026-10-21": {
+    "thithi": "Dashami",
+    "nakshatra": "Dhanishtha",
+    "vasara": "Wednesday"
+  },
+  "2026-10-22": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Shatabisha",
+    "vasara": "Thursday"
+  },
+  "2026-10-23": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Purvaabhaadra",
+    "vasara": "Friday"
+  },
+  "2026-10-24": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Uttaraabhaadra",
+    "vasara": "Saturday"
+  },
+  "2026-10-25": {
+    "thithi": "Chaturdashi",
+    "nakshatra": "Revathi",
+    "vasara": "Sunday"
+  },
+  "2026-10-26": {
+    "thithi": "Hunnime",
+    "nakshatra": "Ashwini",
+    "vasara": "Monday"
+  },
+  "2026-10-27": {
+    "thithi": "Prathama",
+    "nakshatra": "Bharani",
+    "vasara": "Tuesday"
+  },
+  "2026-10-28": {
+    "thithi": "Dvitiya",
+    "nakshatra": "Kruttika",
+    "vasara": "Wednesday"
+  },
+  "2026-10-29": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Rohini",
+    "vasara": "Thursday"
+  },
+  "2026-10-30": {
+    "thithi": "Panchami",
+    "nakshatra": "Mrugashira",
+    "vasara": "Friday"
+  },
+  "2026-10-31": {
+    "thithi": "Shashthi",
+    "nakshatra": "Ardhraa",
+    "vasara": "Saturday"
+  },
+  "2026-11-01": {
+    "thithi": "Saptami",
+    "nakshatra": "Punarvasu",
+    "vasara": "Sunday"
+  },
+  "2026-11-02": {
+    "thithi": "Ashtami",
+    "nakshatra": "Pushya",
+    "vasara": "Monday"
+  },
+  "2026-11-03": {
+    "thithi": "Navami",
+    "nakshatra": "Ashlesha",
+    "vasara": "Tuesday"
+  },
+  "2026-11-04": {
+    "thithi": "Dashami",
+    "nakshatra": "Magha",
+    "vasara": "Wednesday"
+  },
+  "2026-11-05": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Uttaraphalguni",
+    "vasara": "Thursday"
+  },
+  "2026-11-06": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Hasta",
+    "vasara": "Friday"
+  },
+  "2026-11-07": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Chittaa",
+    "vasara": "Saturday"
+  },
+  "2026-11-08": {
+    "thithi": "Chaturdashi",
+    "nakshatra": "Swaati",
+    "vasara": "Sunday"
+  },
+  "2026-11-09": {
+    "thithi": "Amavasya",
+    "nakshatra": "Swaati",
+    "vasara": "Monday"
+  },
+  "2026-11-10": {
+    "thithi": "Prathama",
+    "nakshatra": "Vishaaka",
+    "vasara": "Tuesday"
+  },
+  "2026-11-11": {
+    "thithi": "Dvitiya",
+    "nakshatra": "Anuradha",
+    "vasara": "Wednesday"
+  },
+  "2026-11-12": {
+    "thithi": "Tritiya",
+    "nakshatra": "Jyeshtha",
+    "vasara": "Thursday"
+  },
+  "2026-11-13": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Moola",
+    "vasara": "Friday"
+  },
+  "2026-11-14": {
+    "thithi": "Panchami",
+    "nakshatra": "Purvaashadha",
+    "vasara": "Saturday"
+  },
+  "2026-11-15": {
+    "thithi": "Shashthi",
+    "nakshatra": "Uttaraashadha",
+    "vasara": "Sunday"
+  },
+  "2026-11-16": {
+    "thithi": "Saptami",
+    "nakshatra": "Shravana",
+    "vasara": "Monday"
+  },
+  "2026-11-17": {
+    "thithi": "Ashtami",
+    "nakshatra": "Dhanishtha",
+    "vasara": "Tuesday"
+  },
+  "2026-11-18": {
+    "thithi": "Navami",
+    "nakshatra": "Shatabisha",
+    "vasara": "Wednesday"
+  },
+  "2026-11-19": {
+    "thithi": "Dashami",
+    "nakshatra": "Purvaabhaadra",
+    "vasara": "Thursday"
+  },
+  "2026-11-20": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Uttaraabhaadra",
+    "vasara": "Friday"
+  },
+  "2026-11-21": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Revathi",
+    "vasara": "Saturday"
+  },
+  "2026-11-22": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Ashwini",
+    "vasara": "Sunday"
+  },
+  "2026-11-23": {
+    "thithi": "Chaturdashi",
+    "nakshatra": "Bharani",
+    "vasara": "Monday"
+  },
+  "2026-11-24": {
+    "thithi": "Hunnime",
+    "nakshatra": "Kruttika",
+    "vasara": "Tuesday"
+  },
+  "2026-11-25": {
+    "thithi": "Prathama",
+    "nakshatra": "Rohini",
+    "vasara": "Wednesday"
+  },
+  "2026-11-26": {
+    "thithi": "Dvitiya",
+    "nakshatra": "Mrugashira",
+    "vasara": "Thursday",
+    "dharmashastra": "Pushyarka Yoga"
+  },
+  "2026-11-27": {
+    "thithi": "Tritiya",
+    "nakshatra": "Ardhraa",
+    "vasara": "Friday"
+  },
+  "2026-11-28": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Punarvasu",
+    "vasara": "Saturday"
+  },
+  "2026-11-29": {
+    "thithi": "Panchami",
+    "nakshatra": "Pushya",
+    "vasara": "Sunday"
+  },
+  "2026-11-30": {
+    "thithi": "Shashthi",
+    "nakshatra": "Ashlesha",
+    "vasara": "Monday"
+  },
+  "2026-12-01": {
+    "thithi": "Ashtami",
+    "nakshatra": "Magha",
+    "vasara": "Tuesday"
+  },
+  "2026-12-02": {
+    "thithi": "Navami",
+    "nakshatra": "Poorvaphalguni",
+    "vasara": "Wednesday"
+  },
+  "2026-12-03": {
+    "thithi": "Dashami",
+    "nakshatra": "Uttaraphalguni",
+    "vasara": "Thursday"
+  },
+  "2026-12-04": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Hasta",
+    "vasara": "Friday"
+  },
+  "2026-12-05": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Chittaa",
+    "vasara": "Saturday"
+  },
+  "2026-12-06": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Swaati",
+    "vasara": "Sunday"
+  },
+  "2026-12-07": {
+    "thithi": "Chaturdashi",
+    "nakshatra": "Vishaaka",
+    "vasara": "Monday"
+  },
+  "2026-12-08": {
+    "thithi": "Amavasya",
+    "nakshatra": "Anuradha",
+    "vasara": "Tuesday"
+  },
+  "2026-12-09": {
+    "thithi": "Prathama",
+    "nakshatra": "Jyeshtha",
+    "vasara": "Wednesday"
+  },
+  "2026-12-10": {
+    "thithi": "Prathama",
+    "nakshatra": "Moola",
+    "vasara": "Thursday"
+  },
+  "2026-12-11": {
+    "thithi": "Dvitiya",
+    "nakshatra": "Purvaashadha",
+    "vasara": "Friday"
+  },
+  "2026-12-12": {
+    "thithi": "Tritiya",
+    "nakshatra": "Uttaraashadha",
+    "vasara": "Saturday"
+  },
+  "2026-12-13": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Shravana",
+    "vasara": "Sunday"
+  },
+  "2026-12-14": {
+    "thithi": "Panchami",
+    "nakshatra": "Dhanishtha",
+    "vasara": "Monday"
+  },
+  "2026-12-15": {
+    "thithi": "Shashthi",
+    "nakshatra": "Dhanishtha",
+    "vasara": "Tuesday"
+  },
+  "2026-12-16": {
+    "thithi": "Saptami",
+    "nakshatra": "Shatabisha",
+    "vasara": "Wednesday"
+  },
+  "2026-12-17": {
+    "thithi": "Ashtami",
+    "nakshatra": "Purvaabhaadra",
+    "vasara": "Thursday"
+  },
+  "2026-12-18": {
+    "thithi": "Navami",
+    "nakshatra": "Uttaraabhaadra",
+    "vasara": "Friday"
+  },
+  "2026-12-19": {
+    "thithi": "Dashami",
+    "nakshatra": "Revathi",
+    "vasara": "Saturday"
+  },
+  "2026-12-20": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Ashwini",
+    "vasara": "Sunday"
+  },
+  "2026-12-21": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Bharani",
+    "vasara": "Monday"
+  },
+  "2026-12-22": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Kruttika",
+    "vasara": "Tuesday"
+  },
+  "2026-12-23": {
+    "thithi": "Chaturdashi",
+    "nakshatra": "Rohini",
+    "vasara": "Wednesday"
+  },
+  "2026-12-24": {
+    "thithi": "Hunnime",
+    "nakshatra": "Ardhraa",
+    "vasara": "Thursday"
+  },
+  "2026-12-25": {
+    "thithi": "Dvitiya",
+    "nakshatra": "Punarvasu",
+    "vasara": "Friday"
+  },
+  "2026-12-26": {
+    "thithi": "Tritiya",
+    "nakshatra": "Pushya",
+    "vasara": "Saturday"
+  },
+  "2026-12-27": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Ashlesha",
+    "vasara": "Sunday"
+  },
+  "2026-12-28": {
+    "thithi": "Panchami",
+    "nakshatra": "Magha",
+    "vasara": "Monday"
+  },
+  "2026-12-29": {
+    "thithi": "Shashthi",
+    "nakshatra": "Poorvaphalguni",
+    "vasara": "Tuesday"
+  },
+  "2026-12-30": {
+    "thithi": "Saptami",
+    "nakshatra": "Uttaraphalguni",
+    "vasara": "Wednesday"
+  },
+  "2026-12-31": {
+    "thithi": "Ashtami",
+    "nakshatra": "Hasta",
+    "vasara": "Thursday"
   }
 }

@@ -143,7 +143,7 @@ function formatDate(date) {
 }
 
 // Main scraping function
-async function scrapeYear(year) {
+async function scrapeYear(year, shouldContinue = false) {
     console.log(`Starting scrape for year ${year}...`);
     
     const browser = await puppeteer.launch({ 
@@ -152,21 +152,38 @@ async function scrapeYear(year) {
     });
     
     const page = await browser.newPage();
-    const panchangaData = {};
+    let panchangaData = {};
     
     // Generate dates
     const today = new Date();
     let startDate;
 
-    if (year < today.getFullYear()) {
-        // Past year - full year
-        startDate = new Date(year, 0, 1);
-    } else if (year === today.getFullYear()) {
-        // Current year - from today
-        startDate = new Date(year, today.getMonth(), today.getDate());
-    } else {
-        // Future year - from Jan 1
-        startDate = new Date(year, 0, 1);
+    if (shouldContinue) {
+        const lastDateStr = getLastDateFromJson(year);
+        if (lastDateStr) {
+            try {
+                panchangaData = JSON.parse(fs.readFileSync(`../panchanga-${year}.json`, 'utf8'));
+                const parts = lastDateStr.split('-');
+                startDate = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+                startDate.setDate(startDate.getDate() + 1);
+                console.log(`Resuming scrape from ${formatDate(startDate)}`);
+            } catch (e) {
+                console.log(`Error loading previous data: ${e.message}`);
+            }
+        }
+    }
+
+    if (!startDate) {
+        if (year < today.getFullYear()) {
+            // Past year - full year
+            startDate = new Date(year, 0, 1);
+        } else if (year === today.getFullYear()) {
+            // Current year - from today
+            startDate = new Date(year, today.getMonth(), today.getDate());
+        } else {
+            // Future year - from Jan 1
+            startDate = new Date(year, 0, 1);
+        }
     }
     
     const endDate = new Date(year, 11, 31); // Dec 31
@@ -295,7 +312,7 @@ if (shouldContinue) {
     }
 }
 
-scrapeYear(year).then(() => {
+scrapeYear(year, shouldContinue).then(() => {
     console.log('Scraping complete!');
 }).catch(err => {
     console.error('Scraping failed:', err);
