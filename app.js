@@ -54,6 +54,7 @@ const TRANSLATIONS = {
         desc_Madhyama: "Good day for hair cutting",
         desc_Adhama: "Acceptable, but not ideal",
         desc_Varjya: "Avoid hair cutting today",
+        desc_EkadashiBarred: "Kshoura is completely prohibited on Ekadashi",
 
         // Match status
         matched: "matched"
@@ -107,6 +108,7 @@ const TRANSLATIONS = {
         desc_Madhyama: "ಕ್ಷೌರಕ್ಕೆ ಒಳ್ಳೆಯ ದಿನ",
         desc_Adhama: "ಪರವಾಗಿಲ್ಲ, ಆದರೆ ಶ್ರೇಷ್ಠವಲ್ಲ",
         desc_Varjya: "ಇಂದು ಕ್ಷೌರ ಮಾಡಿಸಬಾರದು",
+        desc_EkadashiBarred: "ಏಕಾದಶಿಯಂದು ಕ್ಷೌರ ಸಂಪೂರ್ಣ ನಿಷಿದ್ಧ",
 
         // Match status
         matched: "ಹೊಂದಾಣಿಕೆ"
@@ -245,6 +247,9 @@ const AUSPICIOUS = {
         'shravana', 'dhanista', 'shatabhisha', 'revati'
     ]
 };
+
+// Thithis on which Kshoura is completely prohibited, regardless of other matches
+const PROHIBITED_THITHIS = ['ekadashi'];
 
 // Normalization mappings for spelling variations
 const NORMALIZE = {
@@ -495,6 +500,21 @@ function isAuspicious(value, category) {
 
 // Calculate auspiciousness rating
 function calculateRating(panchanga) {
+    // Prohibited thithis (e.g. Ekadashi) completely bar Kshoura,
+    // overriding any nakshatra/vasara matches.
+    const normalizedThithi = normalize(panchanga.thithi, 'thithi');
+    if (PROHIBITED_THITHIS.includes(normalizedThithi)) {
+        return {
+            matches: 0,
+            rating: RATINGS[0],
+            thithiMatch: false,
+            vasaraMatch: false,
+            nakshatraMatch: false,
+            barred: true,
+            barReason: normalizedThithi
+        };
+    }
+
     let matches = 0;
     
     const thithiMatch = isAuspicious(panchanga.thithi, 'thithi');
@@ -546,7 +566,8 @@ function updateUI(panchanga, result) {
 
     // Translate Rating Name and Description
     document.getElementById('resultTitle').textContent = t(result.rating.name);
-    document.getElementById('resultDescription').textContent = t(`desc_${result.rating.name}`);
+    const descriptionKey = result.barred ? 'desc_EkadashiBarred' : `desc_${result.rating.name}`;
+    document.getElementById('resultDescription').textContent = t(descriptionKey);
 
     const matchText = `${result.matches}/3 ${t('matched')}`;
     document.getElementById('matchCount').textContent = currentLang === 'kn'

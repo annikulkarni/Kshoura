@@ -1,5 +1,5 @@
 // Kshoura PWA Service Worker
-const CACHE_NAME = 'kshoura-v2';
+const CACHE_NAME = 'kshoura-v3';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
