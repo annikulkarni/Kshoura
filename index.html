@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Kshoura — auspicious days for Ayushkarma (hair cutting) according to Panchanga">
-    <meta name="theme-color" content="#f6f4ef">
+    <meta name="theme-color" content="#f4f1ea">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Kshoura">
@@ -26,40 +26,57 @@
             <button type="button" class="lang" id="langToggle" aria-label="Switch language">English</button>
         </header>
 
-        <section class="hero" aria-live="polite">
-            <p class="date" id="currentDate">—</p>
-            <p class="verdict">
-                <span class="dot" id="verdictDot" aria-hidden="true"></span>
-                <span id="verdictLabel">—</span>
-            </p>
+        <article class="card hero" aria-live="polite">
+            <div class="hero-top">
+                <span class="date" id="currentDate">—</span>
+                <span class="today-chip" data-label="todayChip">ಇಂದು</span>
+            </div>
+
+            <div class="verdict-row">
+                <span class="v-icon" id="verdictIcon" aria-hidden="true"></span>
+                <h2 class="verdict" id="verdictLabel">—</h2>
+            </div>
             <p class="note" id="verdictNote"></p>
             <p class="count" id="verdictCount"></p>
-        </section>
 
-        <dl class="panchanga">
-            <div class="row">
-                <dt data-label="thithi">ತಿಥಿ</dt>
-                <dd><span id="thithiValue">—</span></dd>
-                <span class="mark" id="thithiMark"></span>
+            <div class="facts">
+                <div class="fact">
+                    <div class="fact-head">
+                        <span class="fact-label" data-label="thithi">ತಿಥಿ</span>
+                        <span class="mark" id="thithiMark"></span>
+                    </div>
+                    <span class="fact-value" id="thithiValue">—</span>
+                </div>
+                <div class="fact">
+                    <div class="fact-head">
+                        <span class="fact-label" data-label="nakshatra">ನಕ್ಷತ್ರ</span>
+                        <span class="mark" id="nakshatraMark"></span>
+                    </div>
+                    <span class="fact-value" id="nakshatraValue">—</span>
+                </div>
+                <div class="fact">
+                    <div class="fact-head">
+                        <span class="fact-label" data-label="vasara">ವಾರ</span>
+                        <span class="mark" id="vasaraMark"></span>
+                    </div>
+                    <span class="fact-value" id="vasaraValue">—</span>
+                </div>
             </div>
-            <div class="row">
-                <dt data-label="nakshatra">ನಕ್ಷತ್ರ</dt>
-                <dd><span id="nakshatraValue">—</span></dd>
-                <span class="mark" id="nakshatraMark"></span>
-            </div>
-            <div class="row">
-                <dt data-label="vasara">ವಾರ</dt>
-                <dd><span id="vasaraValue">—</span></dd>
-                <span class="mark" id="vasaraMark"></span>
-            </div>
-            <div class="row row-wide" id="dharmashastraRow" hidden>
-                <dt data-label="dharmashastra">ಧರ್ಮಶಾಸ್ತ್ರ</dt>
-                <dd id="dharmashastraValue"></dd>
-            </div>
-        </dl>
 
-        <section class="block">
-            <div class="block-head">
+            <div class="ds" id="dharmashastraRow" hidden>
+                <span class="fact-label" data-label="dharmashastra">ಧರ್ಮಶಾಸ್ತ್ರ</span>
+                <span class="ds-value" id="dharmashastraValue"></span>
+            </div>
+
+            <div class="strip-head">
+                <span data-label="nextDays">ಮುಂದಿನ 15 ದಿನಗಳು</span>
+            </div>
+            <div class="strip" id="dayStrip"></div>
+            <div class="legend" id="legend"></div>
+        </article>
+
+        <section class="card">
+            <div class="card-head">
                 <h2 data-label="upcoming">ಮುಂಬರುವ ಶುಭ ದಿನಗಳು</h2>
                 <span class="hint" data-label="upcomingSub">ಮುಂದಿನ 15 ದಿನಗಳು</span>
             </div>
@@ -70,16 +87,16 @@
             </details>
         </section>
 
-        <section class="block">
-            <div class="block-head">
+        <section class="card">
+            <div class="card-head">
                 <h2 data-label="important">ಮಹತ್ವದ ದಿನಗಳು</h2>
                 <span class="hint" data-label="importantSub">ಧರ್ಮಶಾಸ್ತ್ರದ ವಿಶೇಷ ದಿನಗಳು</span>
             </div>
             <div class="list" id="importantList"></div>
         </section>
 
-        <section class="block">
-            <div class="block-head">
+        <section class="card">
+            <div class="card-head">
                 <h2 data-label="ekadashi">ಏಕಾದಶಿ</h2>
                 <span class="hint" data-label="ekadashiSub">ಮುಂಬರುವ ಏಕಾದಶಿ ದಿನಗಳು</span>
             </div>

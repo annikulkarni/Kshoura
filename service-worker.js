@@ -1,5 +1,5 @@
 // Kshoura PWA Service Worker
-const CACHE_NAME = 'kshoura-v5';
+const CACHE_NAME = 'kshoura-v6';
 const SCOPE = self.registration.scope;
 
 const ASSETS = [

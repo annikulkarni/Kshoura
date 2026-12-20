@@ -470,6 +470,8 @@ const LABELS = {
         ekadashiSub: 'ಮುಂಬರುವ ಏಕಾದಶಿ ದಿನಗಳು',
         source: 'ಮಾಹಿತಿ ಮೂಲ',
         langButton: 'English',
+        todayChip: 'ಇಂದು',
+        nextDays: 'ಮುಂದಿನ 15 ದಿನಗಳು',
         noUpcoming: 'ಮುಂದಿನ 15 ದಿನಗಳಲ್ಲಿ ಶುಭ ದಿನಗಳಿಲ್ಲ',
         noAdhama: 'ಮುಂದಿನ 15 ದಿನಗಳಲ್ಲಿ ಅಧಮ ದಿನಗಳಿಲ್ಲ',
         noImportant: 'ಈ ಅವಧಿಯಲ್ಲಿ ಮಹತ್ವದ ದಿನಗಳಿಲ್ಲ',
@@ -494,6 +496,8 @@ const LABELS = {
         ekadashiSub: 'Upcoming Ekadashi days',
         source: 'Source',
         langButton: 'ಕನ್ನಡ',
+        todayChip: 'Today',
+        nextDays: 'Next 15 days',
         noUpcoming: 'No good days in the next 15 days',
         noAdhama: 'No Adhama days in the next 15 days',
         noImportant: 'No important dates in this period',
@@ -507,6 +511,14 @@ const LABELS = {
 function label(key) {
     return LABELS[currentLang][key];
 }
+
+// Verdict icons (inline SVG, stroke = currentColor)
+const VERDICT_ICONS = {
+    uttama: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.2 12.4l2.6 2.6 5-5.4"/></svg>',
+    madhyama: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.4 12.3l2.4 2.4 4.8-4.8"/></svg>',
+    adhama: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.8v5.1"/><path d="M12 16.4h.01"/></svg>',
+    varjya: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>'
+};
 
 // Date helpers -------------------------------------------------------------
 function formatDate(date) {
@@ -535,6 +547,15 @@ function formatShortDate(date) {
         });
     } catch (e) {
         return date.toLocaleDateString();
+    }
+}
+
+function formatWeekday(date) {
+    const locale = currentLang === 'kn' ? 'kn-IN' : 'en-IN';
+    try {
+        return date.toLocaleDateString(locale, { weekday: 'short' });
+    } catch (e) {
+        return date.toLocaleDateString(undefined, { weekday: 'short' });
     }
 }
 
@@ -608,27 +629,27 @@ function makeItem(when, what, tag, tagClass) {
     const row = document.createElement('div');
     row.className = 'item';
 
-    const top = document.createElement('div');
-    top.className = 'item-top';
+    const main = document.createElement('div');
+    main.className = 'item-main';
 
-    const w = document.createElement('span');
+    const w = document.createElement('div');
     w.className = 'when';
     w.textContent = when;
-    top.appendChild(w);
-
-    if (tag) {
-        const tEl = document.createElement('span');
-        tEl.className = 'tag' + (tagClass ? ' ' + tagClass : '');
-        tEl.textContent = tag;
-        top.appendChild(tEl);
-    }
 
     const m = document.createElement('div');
     m.className = 'what';
     m.textContent = what;
 
-    row.appendChild(top);
-    row.appendChild(m);
+    main.appendChild(w);
+    main.appendChild(m);
+    row.appendChild(main);
+
+    if (tag) {
+        const tEl = document.createElement('span');
+        tEl.className = 'tag' + (tagClass ? ' ' + tagClass : '');
+        tEl.textContent = tag;
+        row.appendChild(tEl);
+    }
     return row;
 }
 
@@ -650,7 +671,7 @@ async function renderToday() {
     const today = new Date();
     document.getElementById('currentDate').textContent = formatLongDate(today);
 
-    const dot = document.getElementById('verdictDot');
+    const icon = document.getElementById('verdictIcon');
     const verdictLabel = document.getElementById('verdictLabel');
     const note = document.getElementById('verdictNote');
     const count = document.getElementById('verdictCount');
@@ -659,7 +680,9 @@ async function renderToday() {
     const panchanga = await getPanchangaForDate(today);
 
     if (!panchanga) {
-        dot.className = 'dot';
+        icon.className = 'v-icon';
+        icon.innerHTML = '';
+        verdictLabel.className = 'verdict';
         verdictLabel.textContent = label('noToday');
         note.textContent = '';
         count.textContent = '';
@@ -674,8 +697,12 @@ async function renderToday() {
     }
 
     const result = calculateRating(panchanga);
+    const ratingClass = result.rating.class;
+    const key = ratingClass.charAt(0);
 
-    dot.className = 'dot ' + result.rating.class.charAt(0);
+    icon.className = 'v-icon ' + key;
+    icon.innerHTML = VERDICT_ICONS[ratingClass] || '';
+    verdictLabel.className = 'verdict ' + key;
     verdictLabel.textContent = t(result.rating.name);
 
     const descKey = result.barred ? 'desc_EkadashiBarred' : `desc_${result.rating.name}`;
@@ -799,9 +826,61 @@ async function renderEkadashi() {
     if (count === 0) list.appendChild(emptyRow(label('noEkadashi')));
 }
 
+async function renderStrip() {
+    const strip = document.getElementById('dayStrip');
+    const legend = document.getElementById('legend');
+    clear(strip);
+    clear(legend);
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    for (let i = 0; i < 15; i++) {
+        const date = new Date(today);
+        date.setDate(today.getDate() + i);
+
+        const panchanga = await getPanchangaForDate(date);
+        const result = panchanga ? calculateRating(panchanga) : null;
+
+        const day = document.createElement('div');
+        day.className = 'day' + (i === 0 ? ' today' : '');
+
+        const dow = document.createElement('span');
+        dow.className = 'dow';
+        dow.textContent = formatWeekday(date);
+
+        const dom = document.createElement('span');
+        dom.className = 'dom';
+        dom.textContent = String(date.getDate());
+
+        const pip = document.createElement('span');
+        pip.className = 'pip' + (result ? ' ' + result.rating.class.charAt(0) : '');
+
+        day.appendChild(dow);
+        day.appendChild(dom);
+        day.appendChild(pip);
+        strip.appendChild(day);
+    }
+
+    [
+        ['u', 'Uttama'],
+        ['m', 'Madhyama'],
+        ['a', 'Adhama'],
+        ['v', 'Varjya']
+    ].forEach(([cls, key]) => {
+        const item = document.createElement('span');
+        const pip = document.createElement('span');
+        pip.className = 'pip ' + cls;
+        item.appendChild(pip);
+        item.appendChild(document.createTextNode(t(key)));
+        legend.appendChild(item);
+    });
+}
+
 async function renderAll() {
     await Promise.all([
         renderToday(),
+        renderStrip(),
         renderUpcoming(),
         renderImportant(),
         renderEkadashi()
