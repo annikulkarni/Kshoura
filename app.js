@@ -608,23 +608,27 @@ function makeItem(when, what, tag, tagClass) {
     const row = document.createElement('div');
     row.className = 'item';
 
+    const top = document.createElement('div');
+    top.className = 'item-top';
+
     const w = document.createElement('span');
     w.className = 'when';
     w.textContent = when;
-
-    const m = document.createElement('span');
-    m.className = 'what';
-    m.textContent = what;
-
-    row.appendChild(w);
-    row.appendChild(m);
+    top.appendChild(w);
 
     if (tag) {
         const tEl = document.createElement('span');
         tEl.className = 'tag' + (tagClass ? ' ' + tagClass : '');
         tEl.textContent = tag;
-        row.appendChild(tEl);
+        top.appendChild(tEl);
     }
+
+    const m = document.createElement('div');
+    m.className = 'what';
+    m.textContent = what;
+
+    row.appendChild(top);
+    row.appendChild(m);
     return row;
 }
 

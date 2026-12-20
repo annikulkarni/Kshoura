@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Kshoura — auspicious days for Ayushkarma (hair cutting) according to Panchanga">
-    <meta name="theme-color" content="#fcfcfc">
+    <meta name="theme-color" content="#f6f4ef">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Kshoura">
@@ -13,7 +13,7 @@
     <title>Kshoura — Panchanga</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600&family=Noto+Serif+Kannada:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -26,7 +26,7 @@
             <button type="button" class="lang" id="langToggle" aria-label="Switch language">English</button>
         </header>
 
-        <section class="today" aria-live="polite">
+        <section class="hero" aria-live="polite">
             <p class="date" id="currentDate">—</p>
             <p class="verdict">
                 <span class="dot" id="verdictDot" aria-hidden="true"></span>
@@ -39,25 +39,30 @@
         <dl class="panchanga">
             <div class="row">
                 <dt data-label="thithi">ತಿಥಿ</dt>
-                <dd><span id="thithiValue">—</span><span class="mark" id="thithiMark"></span></dd>
+                <dd><span id="thithiValue">—</span></dd>
+                <span class="mark" id="thithiMark"></span>
             </div>
             <div class="row">
                 <dt data-label="nakshatra">ನಕ್ಷತ್ರ</dt>
-                <dd><span id="nakshatraValue">—</span><span class="mark" id="nakshatraMark"></span></dd>
+                <dd><span id="nakshatraValue">—</span></dd>
+                <span class="mark" id="nakshatraMark"></span>
             </div>
             <div class="row">
                 <dt data-label="vasara">ವಾರ</dt>
-                <dd><span id="vasaraValue">—</span><span class="mark" id="vasaraMark"></span></dd>
+                <dd><span id="vasaraValue">—</span></dd>
+                <span class="mark" id="vasaraMark"></span>
             </div>
-            <div class="row" id="dharmashastraRow" hidden>
+            <div class="row row-wide" id="dharmashastraRow" hidden>
                 <dt data-label="dharmashastra">ಧರ್ಮಶಾಸ್ತ್ರ</dt>
                 <dd id="dharmashastraValue"></dd>
             </div>
         </dl>
 
-        <section>
-            <h2 data-label="upcoming">ಮುಂಬರುವ ಶುಭ ದಿನಗಳು</h2>
-            <p class="hint" data-label="upcomingSub">ಮುಂದಿನ 15 ದಿನಗಳು</p>
+        <section class="block">
+            <div class="block-head">
+                <h2 data-label="upcoming">ಮುಂಬರುವ ಶುಭ ದಿನಗಳು</h2>
+                <span class="hint" data-label="upcomingSub">ಮುಂದಿನ 15 ದಿನಗಳು</span>
+            </div>
             <div class="list" id="upcomingList"></div>
             <details class="more">
                 <summary data-label="emergency">ತುರ್ತು ಆಯ್ಕೆಗಳು</summary>
@@ -65,15 +70,19 @@
             </details>
         </section>
 
-        <section>
-            <h2 data-label="important">ಮಹತ್ವದ ದಿನಗಳು</h2>
-            <p class="hint" data-label="importantSub">ಧರ್ಮಶಾಸ್ತ್ರದ ವಿಶೇಷ ದಿನಗಳು</p>
+        <section class="block">
+            <div class="block-head">
+                <h2 data-label="important">ಮಹತ್ವದ ದಿನಗಳು</h2>
+                <span class="hint" data-label="importantSub">ಧರ್ಮಶಾಸ್ತ್ರದ ವಿಶೇಷ ದಿನಗಳು</span>
+            </div>
             <div class="list" id="importantList"></div>
         </section>
 
-        <section>
-            <h2 data-label="ekadashi">ಏಕಾದಶಿ</h2>
-            <p class="hint" data-label="ekadashiSub">ಮುಂಬರುವ ಏಕಾದಶಿ ದಿನಗಳು</p>
+        <section class="block">
+            <div class="block-head">
+                <h2 data-label="ekadashi">ಏಕಾದಶಿ</h2>
+                <span class="hint" data-label="ekadashiSub">ಮುಂಬರುವ ಏಕಾದಶಿ ದಿನಗಳು</span>
+            </div>
             <div class="list" id="ekadashiList"></div>
         </section>
 
