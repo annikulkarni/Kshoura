@@ -2,10 +2,10 @@
   "name": "Kshoura - Ayushkarma Panchanga",
   "short_name": "Kshoura",
   "description": "Check auspicious days for Ayushkarma based on Indian Panchanga",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#0f0f23",
-  "theme_color": "#6366f1",
+  "background_color": "#fcfcfc",
+  "theme_color": "#fcfcfc",
   "orientation": "portrait-primary",
   "icons": [
     {
@@ -57,7 +57,10 @@
       "purpose": "any maskable"
     }
   ],
-  "categories": ["lifestyle", "utilities"],
+  "categories": [
+    "lifestyle",
+    "utilities"
+  ],
   "lang": "kn",
   "dir": "ltr"
 }

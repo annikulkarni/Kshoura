@@ -450,58 +450,106 @@ function translateDharmashastra(text) {
     return text; // Fallback to original
 }
 
-// SWITCH LANGUAGE
-function setLanguage(lang) {
-    currentLang = lang;
-    document.documentElement.lang = lang;
-    document.body.className = `lang-${lang}`; // For fonts
-
-    // Update Toggle Button Text
-    const toggleBtn = document.getElementById('langToggle');
-    toggleBtn.querySelector('.lang-text').textContent = lang === 'en' ? 'ಕನ್ನಡ' : 'English';
-
-    // Update Static Elements
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        el.textContent = t(key);
-    });
-
-    // Re-render dynamic content (Panchanga & Upcoming)
-    // We need to reload panchanga to trigger updateUI with new language
-    loadPanchanga(); // Result card + details
-    findUpcomingDays(); // Upcoming list
-
-    // Re-render Important Dates and Ekadashi if they were already loaded
-    const importantList = document.getElementById('importantList');
-    const ekadashiList = document.getElementById('ekadashiList');
-
-    // Check if they have been loaded (not showing loading text)
-    if (importantList && !importantList.querySelector('.loading-text')) {
-        loadImportantDates();
+// ---------------------------------------------------------------------------
+// UI labels (separate from panchanga term translations)
+// ---------------------------------------------------------------------------
+const LABELS = {
+    kn: {
+        title: 'ಕ್ಷೌರ',
+        subtitle: 'ಆಯುಷ್ಕರ್ಮ ಪಂಚಾಂಗ',
+        thithi: 'ತಿಥಿ',
+        nakshatra: 'ನಕ್ಷತ್ರ',
+        vasara: 'ವಾರ',
+        dharmashastra: 'ಧರ್ಮಶಾಸ್ತ್ರ',
+        upcoming: 'ಮುಂಬರುವ ಶುಭ ದಿನಗಳು',
+        upcomingSub: 'ಮುಂದಿನ 15 ದಿನಗಳು',
+        emergency: 'ತುರ್ತು ಆಯ್ಕೆಗಳು (ಅಧಮ)',
+        important: 'ಮಹತ್ವದ ದಿನಗಳು',
+        importantSub: 'ಧರ್ಮಶಾಸ್ತ್ರದ ವಿಶೇಷ ದಿನಗಳು',
+        ekadashi: 'ಏಕಾದಶಿ',
+        ekadashiSub: 'ಮುಂಬರುವ ಏಕಾದಶಿ ದಿನಗಳು',
+        source: 'ಮಾಹಿತಿ ಮೂಲ',
+        langButton: 'English',
+        noUpcoming: 'ಮುಂದಿನ 15 ದಿನಗಳಲ್ಲಿ ಶುಭ ದಿನಗಳಿಲ್ಲ',
+        noAdhama: 'ಮುಂದಿನ 15 ದಿನಗಳಲ್ಲಿ ಅಧಮ ದಿನಗಳಿಲ್ಲ',
+        noImportant: 'ಈ ಅವಧಿಯಲ್ಲಿ ಮಹತ್ವದ ದಿನಗಳಿಲ್ಲ',
+        noEkadashi: 'ಏಕಾದಶಿ ದಿನಗಳು ಕಂಡುಬಂದಿಲ್ಲ',
+        noToday: 'ಇಂದಿನ ಪಂಚಾಂಗ ಲಭ್ಯವಿಲ್ಲ',
+        count: (n) => `${n}/3 ಮಾನದಂಡಗಳು ಪೂರೈಸಿವೆ`,
+        ekadashiTag: 'ಏಕಾದಶಿ'
+    },
+    en: {
+        title: 'Kshoura',
+        subtitle: 'Ayushkarma Panchanga',
+        thithi: 'Thithi',
+        nakshatra: 'Nakshatra',
+        vasara: 'Vasara',
+        dharmashastra: 'Dharmashastra',
+        upcoming: 'Upcoming good days',
+        upcomingSub: 'Next 15 days',
+        emergency: 'Emergency options (Adhama)',
+        important: 'Important days',
+        importantSub: 'Special days according to Dharmashastra',
+        ekadashi: 'Ekadashi',
+        ekadashiSub: 'Upcoming Ekadashi days',
+        source: 'Source',
+        langButton: 'ಕನ್ನಡ',
+        noUpcoming: 'No good days in the next 15 days',
+        noAdhama: 'No Adhama days in the next 15 days',
+        noImportant: 'No important dates in this period',
+        noEkadashi: 'No Ekadashi days found',
+        noToday: "Today's panchanga is not available",
+        count: (n) => `${n}/3 criteria matched`,
+        ekadashiTag: 'Ekadashi'
     }
-    if (ekadashiList && !ekadashiList.querySelector('.loading-text')) {
-        loadEkadashiDates();
+};
+
+function label(key) {
+    return LABELS[currentLang][key];
+}
+
+// Date helpers -------------------------------------------------------------
+function formatDate(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
+
+function formatLongDate(date) {
+    const locale = currentLang === 'kn' ? 'kn-IN' : 'en-IN';
+    try {
+        return date.toLocaleDateString(locale, {
+            weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+        });
+    } catch (e) {
+        return date.toLocaleDateString();
     }
 }
 
+function formatShortDate(date) {
+    const locale = currentLang === 'kn' ? 'kn-IN' : 'en-IN';
+    try {
+        return date.toLocaleDateString(locale, {
+            weekday: 'short', day: 'numeric', month: 'short'
+        });
+    } catch (e) {
+        return date.toLocaleDateString();
+    }
+}
 
-// Normalize a value using the mapping
+// Rating logic -------------------------------------------------------------
 function normalize(value, category) {
     if (!value) return '';
     const normalized = value.toLowerCase().trim();
     return NORMALIZE[category]?.[normalized] || normalized;
 }
 
-// Check if a value is auspicious
 function isAuspicious(value, category) {
-    const normalized = normalize(value, category);
-    return AUSPICIOUS[category].includes(normalized);
+    return AUSPICIOUS[category].includes(normalize(value, category));
 }
 
-// Calculate auspiciousness rating
 function calculateRating(panchanga) {
-    // Prohibited thithis (e.g. Ekadashi) completely bar Kshoura,
-    // overriding any nakshatra/vasara matches.
     const normalizedThithi = normalize(panchanga.thithi, 'thithi');
     if (PROHIBITED_THITHIS.includes(normalizedThithi)) {
         return {
@@ -510,21 +558,16 @@ function calculateRating(panchanga) {
             thithiMatch: false,
             vasaraMatch: false,
             nakshatraMatch: false,
-            barred: true,
-            barReason: normalizedThithi
+            barred: true
         };
     }
 
-    let matches = 0;
-    
     const thithiMatch = isAuspicious(panchanga.thithi, 'thithi');
     const vasaraMatch = isAuspicious(panchanga.vasara, 'vasara');
     const nakshatraMatch = isAuspicious(panchanga.nakshatra, 'nakshatra');
-    
-    if (thithiMatch) matches++;
-    if (vasaraMatch) matches++;
-    if (nakshatraMatch) matches++;
-    
+
+    const matches = [thithiMatch, vasaraMatch, nakshatraMatch].filter(Boolean).length;
+
     return {
         matches,
         rating: RATINGS[matches],
@@ -534,380 +577,251 @@ function calculateRating(panchanga) {
     };
 }
 
-// Format date to YYYY-MM-DD
-function formatDate(date) {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    return `${year}-${month}-${day}`;
-}
+// Data loading -------------------------------------------------------------
+const panchangaCache = {};
 
-// Format date for display
-function formatDisplayDate(date) {
-    // For Kannada, we might want custom formatting, but built-in works well
-    const locale = currentLang === 'kn' ? 'kn-IN' : 'en-IN';
-    return date.toLocaleDateString(locale, {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
-    });
-}
-
-// Update UI with panchanga data
-function updateUI(panchanga, result) {
-    // Update date
-    document.getElementById('currentDate').textContent = formatDisplayDate(new Date());
-    
-    // Update result card
-    const resultCard = document.getElementById('resultCard');
-    resultCard.className = `result-card ${result.rating.class}`;
-    document.getElementById('resultIcon').textContent = result.rating.icon;
-
-    // Translate Rating Name and Description
-    document.getElementById('resultTitle').textContent = t(result.rating.name);
-    const descriptionKey = result.barred ? 'desc_EkadashiBarred' : `desc_${result.rating.name}`;
-    document.getElementById('resultDescription').textContent = t(descriptionKey);
-
-    const matchText = `${result.matches}/3 ${t('matched')}`;
-    document.getElementById('matchCount').textContent = currentLang === 'kn'
-        ? `${result.matches}/3 ಮಾನದಂಡಗಳು ಪೂರೈಸಿವೆ`
-        : `${result.matches}/3 criteria matched`;
-
-    // Update panchanga values (Translated)
-    document.getElementById('thithiValue').textContent = translateTerm(panchanga.thithi) || '-';
-    document.getElementById('nakshatraValue').textContent = translateTerm(panchanga.nakshatra) || '-';
-    document.getElementById('vasaraValue').textContent = translateTerm(panchanga.vasara) || '-';
-    
-    // Update match status
-    updateMatchStatus('thithi', result.thithiMatch);
-    updateMatchStatus('nakshatra', result.nakshatraMatch);
-    updateMatchStatus('vasara', result.vasaraMatch);
-
-    // Update Dharmashastra details
-    const dharmashastraCard = document.getElementById('dharmashastraCard');
-    const dharmashastraValue = document.getElementById('dharmashastraValue');
-
-    if (panchanga.dharmashastra && panchanga.dharmashastra.trim().length > 0) {
-        dharmashastraCard.style.display = 'flex';
-        dharmashastraValue.textContent = translateDharmashastra(panchanga.dharmashastra);
-    } else {
-        dharmashastraCard.style.display = 'none';
-    }
-}
-
-function updateMatchStatus(category, isMatch) {
-    const card = document.getElementById(`${category}Card`);
-    const status = document.getElementById(`${category}Status`);
-    
-    if (isMatch) {
-        card.classList.add('match');
-        card.classList.remove('no-match');
-        status.textContent = '✓';
-    } else {
-        card.classList.add('no-match');
-        card.classList.remove('match');
-        status.textContent = '✗';
-    }
-}
-
-// Load panchanga data
-async function loadPanchanga() {
-    try {
-        const today = new Date();
-        const year = today.getFullYear();
-        const dateStr = formatDate(today);
-        
-        // Try to load data for current year
-        const response = await fetch(`panchanga-${year}.json`);
-        if (!response.ok) {
-            showError(`Panchanga data file for ${year} not found`);
-            return;
-        }
-        
-        const data = await response.json();
-        const todayPanchanga = data[dateStr];
-        
-        if (todayPanchanga && todayPanchanga.thithi) {
-            const result = calculateRating(todayPanchanga);
-            updateUI(todayPanchanga, result);
-        } else {
-            showError('Panchanga data not available for today');
-        }
-    } catch (error) {
-        console.error('Error loading panchanga:', error);
-        showError('Failed to load panchanga data');
-    }
-}
-
-function showError(message) {
-    document.getElementById('resultTitle').textContent = 'Error';
-    document.getElementById('resultDescription').textContent = message;
-    document.getElementById('resultIcon').textContent = '⚠️';
-}
-
-// Cache for panchanga data across years
-let panchangaCache = {};
-
-// Load panchanga data for a specific year
 async function loadPanchangaYear(year) {
-    if (panchangaCache[year]) {
+    if (panchangaCache[year] !== undefined) {
         return panchangaCache[year];
     }
-    
     try {
         const response = await fetch(`panchanga-${year}.json`);
-        if (response.ok) {
-            panchangaCache[year] = await response.json();
-            return panchangaCache[year];
-        }
+        panchangaCache[year] = response.ok ? await response.json() : null;
     } catch (e) {
-        console.log(`No data for ${year}`);
+        panchangaCache[year] = null;
     }
-    return null;
+    return panchangaCache[year];
 }
 
-// Get panchanga for a specific date (handles year boundaries)
 async function getPanchangaForDate(date) {
-    const year = date.getFullYear();
-    const dateStr = formatDate(date);
-    
-    const data = await loadPanchangaYear(year);
-    if (data && data[dateStr] && data[dateStr].thithi) {
-        return data[dateStr];
-    }
-    return null;
+    const data = await loadPanchangaYear(date.getFullYear());
+    const entry = data && data[formatDate(date)];
+    return entry && entry.thithi ? entry : null;
 }
 
-// Format date for display in upcoming list
-function formatShortDate(date) {
-    const locale = currentLang === 'kn' ? 'kn-IN' : 'en-IN';
-    return date.toLocaleDateString(locale, {
-        weekday: 'short',
-        day: 'numeric',
-        month: 'short'
-    });
+// DOM helpers --------------------------------------------------------------
+function clear(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
 }
-// Find upcoming auspicious days
-async function findUpcomingDays(daysToCheck = 15) {
-    const upcomingList = document.getElementById('upcomingList');
+
+function makeItem(when, what, tag, tagClass) {
+    const row = document.createElement('div');
+    row.className = 'item';
+
+    const w = document.createElement('span');
+    w.className = 'when';
+    w.textContent = when;
+
+    const m = document.createElement('span');
+    m.className = 'what';
+    m.textContent = what;
+
+    row.appendChild(w);
+    row.appendChild(m);
+
+    if (tag) {
+        const tEl = document.createElement('span');
+        tEl.className = 'tag' + (tagClass ? ' ' + tagClass : '');
+        tEl.textContent = tag;
+        row.appendChild(tEl);
+    }
+    return row;
+}
+
+function emptyRow(text) {
+    const d = document.createElement('div');
+    d.className = 'empty';
+    d.textContent = text;
+    return d;
+}
+
+function setMark(id, isMatch) {
+    const el = document.getElementById(id);
+    el.textContent = isMatch ? '✓' : '✗';
+    el.className = 'mark ' + (isMatch ? 'ok' : 'no');
+}
+
+// Render -------------------------------------------------------------------
+async function renderToday() {
+    const today = new Date();
+    document.getElementById('currentDate').textContent = formatLongDate(today);
+
+    const dot = document.getElementById('verdictDot');
+    const verdictLabel = document.getElementById('verdictLabel');
+    const note = document.getElementById('verdictNote');
+    const count = document.getElementById('verdictCount');
+    const dharmashastraRow = document.getElementById('dharmashastraRow');
+
+    const panchanga = await getPanchangaForDate(today);
+
+    if (!panchanga) {
+        dot.className = 'dot';
+        verdictLabel.textContent = label('noToday');
+        note.textContent = '';
+        count.textContent = '';
+        ['thithiValue', 'nakshatraValue', 'vasaraValue'].forEach(id => {
+            document.getElementById(id).textContent = '—';
+        });
+        ['thithiMark', 'nakshatraMark', 'vasaraMark'].forEach(id => {
+            document.getElementById(id).textContent = '';
+        });
+        dharmashastraRow.hidden = true;
+        return;
+    }
+
+    const result = calculateRating(panchanga);
+
+    dot.className = 'dot ' + result.rating.class.charAt(0);
+    verdictLabel.textContent = t(result.rating.name);
+
+    const descKey = result.barred ? 'desc_EkadashiBarred' : `desc_${result.rating.name}`;
+    note.textContent = t(descKey);
+    count.textContent = label('count')(result.matches);
+
+    document.getElementById('thithiValue').textContent = translateTerm(panchanga.thithi) || '—';
+    document.getElementById('nakshatraValue').textContent = translateTerm(panchanga.nakshatra) || '—';
+    document.getElementById('vasaraValue').textContent = translateTerm(panchanga.vasara) || '—';
+
+    setMark('thithiMark', result.thithiMatch);
+    setMark('nakshatraMark', result.nakshatraMatch);
+    setMark('vasaraMark', result.vasaraMatch);
+
+    if (panchanga.dharmashastra && panchanga.dharmashastra.trim()) {
+        document.getElementById('dharmashastraValue').textContent =
+            translateDharmashastra(panchanga.dharmashastra);
+        dharmashastraRow.hidden = false;
+    } else {
+        dharmashastraRow.hidden = true;
+    }
+}
+
+async function renderUpcoming() {
+    const goodList = document.getElementById('upcomingList');
     const adhamaList = document.getElementById('adhamaList');
-    const goodDays = [];
-    const adhamaDays = [];
-    
+    clear(goodList);
+    clear(adhamaList);
+
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    
-    for (let i = 1; i <= daysToCheck; i++) {
-        const checkDate = new Date(today);
-        checkDate.setDate(today.getDate() + i);
-        
-        const panchanga = await getPanchangaForDate(checkDate);
-        
-        if (panchanga) {
-            const rating = calculateRating(panchanga);
-            
-            const dayData = {
-                date: checkDate,
-                panchanga,
-                rating
-            };
 
-            // Uttama (3) and Madhyama (2) -> good days
-            if (rating.matches >= 2) {
-                goodDays.push(dayData);
-            }
-            // Adhama (1) -> emergency days
-            else if (rating.matches === 1) {
-                adhamaDays.push(dayData);
-            }
+    let goodCount = 0;
+    let adhamaCount = 0;
+
+    for (let i = 1; i <= 15; i++) {
+        const date = new Date(today);
+        date.setDate(today.getDate() + i);
+        const panchanga = await getPanchangaForDate(date);
+        if (!panchanga) continue;
+
+        const result = calculateRating(panchanga);
+        const what = [
+            translateTerm(panchanga.thithi),
+            translateTerm(panchanga.nakshatra),
+            translateTerm(panchanga.vasara)
+        ].join(' · ');
+
+        const item = makeItem(
+            formatShortDate(date),
+            what,
+            t(result.rating.name),
+            result.rating.class.charAt(0)
+        );
+
+        if (result.matches >= 2) {
+            goodList.appendChild(item);
+            goodCount++;
+        } else if (result.matches === 1) {
+            adhamaList.appendChild(item);
+            adhamaCount++;
         }
     }
-    
-    // Helper to render list with expandable details
-    const renderList = (items, emptyMsg) => {
-        if (items.length === 0) {
-            return `<div class="no-data-text">${emptyMsg}</div>`;
-        }
-        return items.map((item, index) => {
-            const dateStr = formatDate(item.date);
-            const thithiStatus = item.rating.thithiMatch ? '✓' : '✗';
-            const nakshatraStatus = item.rating.nakshatraMatch ? '✓' : '✗';
-            const vasaraStatus = item.rating.vasaraMatch ? '✓' : '✗';
-            const thithiClass = item.rating.thithiMatch ? 'match' : 'no-match';
-            const nakshatraClass = item.rating.nakshatraMatch ? 'match' : 'no-match';
-            const vasaraClass = item.rating.vasaraMatch ? 'match' : 'no-match';
 
-            // Check for dharmashastra
-            const hasDharmashastra = item.panchanga.dharmashastra && item.panchanga.dharmashastra.trim().length > 0;
-            const dharmashastraHtml = hasDharmashastra ? `
-                <div class="detail-dharmashastra">
-                    🪔 ${translateDharmashastra(item.panchanga.dharmashastra)}
-                </div>
-            ` : '';
-
-            return `
-            <details class="upcoming-item-wrapper ${item.rating.rating.class}">
-                <summary class="upcoming-item ${item.rating.rating.class}">
-                    <span class="upcoming-date">${formatShortDate(item.date)}</span>
-                    <span class="upcoming-details">
-                        ${translateTerm(item.panchanga.thithi)} • ${translateTerm(item.panchanga.nakshatra)} • ${translateTerm(item.panchanga.vasara)}
-                    </span>
-                    <span class="upcoming-rating ${item.rating.rating.class}">
-                        ${t(item.rating.rating.name)}
-                    </span>
-                </summary>
-                <div class="day-details-panel">
-                    ${dharmashastraHtml}
-                    <div class="detail-grid">
-                        <div class="detail-item ${thithiClass}">
-                            <span class="detail-label">${t('thithi')}</span>
-                            <span class="detail-value">${translateTerm(item.panchanga.thithi)}</span>
-                            <span class="detail-status">${thithiStatus}</span>
-                        </div>
-                        <div class="detail-item ${nakshatraClass}">
-                            <span class="detail-label">${t('nakshatra')}</span>
-                            <span class="detail-value">${translateTerm(item.panchanga.nakshatra)}</span>
-                            <span class="detail-status">${nakshatraStatus}</span>
-                        </div>
-                        <div class="detail-item ${vasaraClass}">
-                            <span class="detail-label">${t('vasara')}</span>
-                            <span class="detail-value">${translateTerm(item.panchanga.vasara)}</span>
-                            <span class="detail-status">${vasaraStatus}</span>
-                        </div>
-                    </div>
-                </div>
-            </details>
-        `}).join('');
-    };
-    
-    upcomingList.innerHTML = renderList(goodDays, t('noData'));
-    adhamaList.innerHTML = renderList(adhamaDays, t('noAdhama'));
+    if (goodCount === 0) goodList.appendChild(emptyRow(label('noUpcoming')));
+    if (adhamaCount === 0) adhamaList.appendChild(emptyRow(label('noAdhama')));
 }
 
-// Initialize
-document.addEventListener('DOMContentLoaded', async () => {
-    // Setup Toggle Button
-    const toggleBtn = document.getElementById('langToggle');
-    toggleBtn.addEventListener('click', () => {
-        const newLang = currentLang === 'kn' ? 'en' : 'kn';
-        setLanguage(newLang);
+async function renderImportant() {
+    const list = document.getElementById('importantList');
+    clear(list);
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    let count = 0;
+
+    for (let i = 0; i <= 90; i++) {
+        const date = new Date(today);
+        date.setDate(today.getDate() + i);
+        const panchanga = await getPanchangaForDate(date);
+        if (!panchanga || !panchanga.dharmashastra || !panchanga.dharmashastra.trim()) continue;
+
+        list.appendChild(makeItem(
+            formatShortDate(date),
+            translateDharmashastra(panchanga.dharmashastra)
+        ));
+        count++;
+    }
+
+    if (count === 0) list.appendChild(emptyRow(label('noImportant')));
+}
+
+async function renderEkadashi() {
+    const list = document.getElementById('ekadashiList');
+    clear(list);
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    let count = 0;
+
+    for (let i = 0; i <= 90; i++) {
+        const date = new Date(today);
+        date.setDate(today.getDate() + i);
+        const panchanga = await getPanchangaForDate(date);
+        if (!panchanga) continue;
+        if (normalize(panchanga.thithi, 'thithi') !== 'ekadashi') continue;
+
+        const what = [
+            translateTerm(panchanga.nakshatra),
+            translateTerm(panchanga.vasara)
+        ].join(' · ');
+
+        list.appendChild(makeItem(
+            formatShortDate(date),
+            what,
+            label('ekadashiTag')
+        ));
+        count++;
+    }
+
+    if (count === 0) list.appendChild(emptyRow(label('noEkadashi')));
+}
+
+async function renderAll() {
+    await Promise.all([
+        renderToday(),
+        renderUpcoming(),
+        renderImportant(),
+        renderEkadashi()
+    ]);
+}
+
+// Language ----------------------------------------------------------------
+function setLanguage(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+
+    document.getElementById('langToggle').textContent = label('langButton');
+
+    document.querySelectorAll('[data-label]').forEach(el => {
+        el.textContent = label(el.getAttribute('data-label'));
     });
 
-    // Setup Tab Navigation
-    setupTabs();
+    renderAll();
+}
 
-    // Set default language
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('langToggle').addEventListener('click', () => {
+        setLanguage(currentLang === 'kn' ? 'en' : 'kn');
+    });
+
     setLanguage('kn');
 });
-
-// Tab Navigation
-function setupTabs() {
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    const tabContents = document.querySelectorAll('.tab-content');
-
-    tabBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const targetTab = btn.dataset.tab;
-
-            // Update active button
-            tabBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            // Update active content
-            tabContents.forEach(content => {
-                content.classList.remove('active');
-                if (content.id === `tab-${targetTab}`) {
-                    content.classList.add('active');
-                }
-            });
-
-            // Load data for the tab if needed
-            if (targetTab === 'important') {
-                loadImportantDates();
-            } else if (targetTab === 'ekadashi') {
-                loadEkadashiDates();
-            }
-        });
-    });
-}
-
-// Load Important Dates (days with dharmashastra details)
-async function loadImportantDates(daysToCheck = 90) {
-    const importantList = document.getElementById('importantList');
-    const importantDays = [];
-
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    for (let i = 0; i <= daysToCheck; i++) {
-        const checkDate = new Date(today);
-        checkDate.setDate(today.getDate() + i);
-
-        const panchanga = await getPanchangaForDate(checkDate);
-
-        if (panchanga && panchanga.dharmashastra && panchanga.dharmashastra.trim().length > 0) {
-            importantDays.push({
-                date: checkDate,
-                dharmashastra: panchanga.dharmashastra,
-                panchanga
-            });
-        }
-    }
-
-    if (importantDays.length === 0) {
-        importantList.innerHTML = `<div class="no-data-text">${t('noImportantDates')}</div>`;
-        return;
-    }
-
-    importantList.innerHTML = importantDays.map(item => `
-        <div class="important-item">
-            <span class="important-date">${formatShortDate(item.date)}</span>
-            <span class="important-details">${translateDharmashastra(item.dharmashastra)}</span>
-        </div>
-    `).join('');
-}
-
-// Load Ekadashi Dates
-async function loadEkadashiDates(daysToCheck = 90) {
-    const ekadashiList = document.getElementById('ekadashiList');
-    const ekadashiDays = [];
-
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    for (let i = 0; i <= daysToCheck; i++) {
-        const checkDate = new Date(today);
-        checkDate.setDate(today.getDate() + i);
-
-        const panchanga = await getPanchangaForDate(checkDate);
-
-        if (panchanga && panchanga.thithi) {
-            const normalizedThithi = normalize(panchanga.thithi, 'thithi');
-            if (normalizedThithi === 'ekadashi') {
-                ekadashiDays.push({
-                    date: checkDate,
-                    panchanga
-                });
-            }
-        }
-    }
-
-    if (ekadashiDays.length === 0) {
-        ekadashiList.innerHTML = `<div class="no-data-text">${t('noEkadashi')}</div>`;
-        return;
-    }
-
-    ekadashiList.innerHTML = ekadashiDays.map(item => `
-        <div class="ekadashi-item">
-            <div class="ekadashi-date">
-                <span>${formatShortDate(item.date)}</span>
-                <span class="ekadashi-tag">${t('ekadashiTag')}</span>
-            </div>
-            <span class="ekadashi-details">
-                ${translateTerm(item.panchanga.nakshatra)} • ${translateTerm(item.panchanga.vasara)}
-                ${item.panchanga.dharmashastra ? ` • ${translateDharmashastra(item.panchanga.dharmashastra)}` : ''}
-            </span>
-        </div>
-    `).join('');
-}

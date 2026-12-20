@@ -1,162 +1,92 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="kn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Check if today is auspicious for Ayushkarma (hair cutting) based on Indian Panchanga">
-    <meta name="theme-color" content="#6366f1">
+    <meta name="description" content="Kshoura — auspicious days for Ayushkarma (hair cutting) according to Panchanga">
+    <meta name="theme-color" content="#fcfcfc">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Kshoura">
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
-    <title>Kshoura - Ayushkarma Panchanga</title>
+    <title>Kshoura — Panchanga</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=3">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <header class="header">
-            <button class="lang-toggle" id="langToggle" aria-label="Switch Language">
-                <span class="lang-text">EN</span>
-            </button>
-            <h1 class="title" data-i18n="title">ಕ್ಷೌರ</h1>
-            <p class="subtitle" data-i18n="subtitle">ಆಯುಷ್ಕರ್ಮ ಪಂಚಾಂಗ</p>
+    <main class="wrap">
+        <header class="top">
+            <div>
+                <h1 data-label="title">ಕ್ಷೌರ</h1>
+                <p class="sub" data-label="subtitle">ಆಯುಷ್ಕರ್ಮ ಪಂಚಾಂಗ</p>
+            </div>
+            <button type="button" class="lang" id="langToggle" aria-label="Switch language">English</button>
         </header>
 
-        <main class="main">
-            <!-- Navigation Tabs -->
-            <div class="tabs-container">
-                <button class="tab-btn active" data-tab="today" data-i18n="tabToday">ಇಂದು</button>
-                <button class="tab-btn" data-tab="important" data-i18n="tabImportant">ಮಹತ್ವದ ದಿನಗಳು</button>
-                <button class="tab-btn" data-tab="ekadashi" data-i18n="tabEkadashi">ಏಕಾದಶಿ</button>
+        <section class="today" aria-live="polite">
+            <p class="date" id="currentDate">—</p>
+            <p class="verdict">
+                <span class="dot" id="verdictDot" aria-hidden="true"></span>
+                <span id="verdictLabel">—</span>
+            </p>
+            <p class="note" id="verdictNote"></p>
+            <p class="count" id="verdictCount"></p>
+        </section>
+
+        <dl class="panchanga">
+            <div class="row">
+                <dt data-label="thithi">ತಿಥಿ</dt>
+                <dd><span id="thithiValue">—</span><span class="mark" id="thithiMark"></span></dd>
             </div>
-            
-            <!-- Today Tab Content -->
-            <div class="tab-content active" id="tab-today">
-                <!-- Date Display -->
-                <div class="date-card">
-                    <span class="date-label" data-i18n="today">ಇಂದು</span>
-                    <span class="date-value" id="currentDate"></span>
-                </div>
+            <div class="row">
+                <dt data-label="nakshatra">ನಕ್ಷತ್ರ</dt>
+                <dd><span id="nakshatraValue">—</span><span class="mark" id="nakshatraMark"></span></dd>
+            </div>
+            <div class="row">
+                <dt data-label="vasara">ವಾರ</dt>
+                <dd><span id="vasaraValue">—</span><span class="mark" id="vasaraMark"></span></dd>
+            </div>
+            <div class="row" id="dharmashastraRow" hidden>
+                <dt data-label="dharmashastra">ಧರ್ಮಶಾಸ್ತ್ರ</dt>
+                <dd id="dharmashastraValue"></dd>
+            </div>
+        </dl>
 
-                <!-- Dharmashastra Details (shown if available) -->
-                <div class="dharmashastra-card" id="dharmashastraCard" style="display: none;">
-                    <div class="dharmashastra-icon">🪔</div>
-                    <div class="dharmashastra-content">
-                        <span class="dharmashastra-label" data-i18n="dharmashastraLabel">ಧರ್ಮಶಾಸ್ತ್ರ ವಿವರಗಳು</span>
-                        <span class="dharmashastra-value" id="dharmashastraValue"></span>
-                    </div>
-                </div>
+        <section>
+            <h2 data-label="upcoming">ಮುಂಬರುವ ಶುಭ ದಿನಗಳು</h2>
+            <p class="hint" data-label="upcomingSub">ಮುಂದಿನ 15 ದಿನಗಳು</p>
+            <div class="list" id="upcomingList"></div>
+            <details class="more">
+                <summary data-label="emergency">ತುರ್ತು ಆಯ್ಕೆಗಳು</summary>
+                <div class="list" id="adhamaList"></div>
+            </details>
+        </section>
 
-                <!-- Result Card -->
-                <div class="result-card" id="resultCard">
-                    <div class="result-icon" id="resultIcon"></div>
-                    <h2 class="result-title" id="resultTitle" data-i18n="loading">ಲೋಡ್ ಆಗುತ್ತಿದೆ...</h2>
-                    <p class="result-description" id="resultDescription"></p>
-                    <div class="match-count" id="matchCount"></div>
-                </div>
+        <section>
+            <h2 data-label="important">ಮಹತ್ವದ ದಿನಗಳು</h2>
+            <p class="hint" data-label="importantSub">ಧರ್ಮಶಾಸ್ತ್ರದ ವಿಶೇಷ ದಿನಗಳು</p>
+            <div class="list" id="importantList"></div>
+        </section>
 
-                <!-- Panchanga Details -->
-                <div class="panchanga-grid">
-                    <div class="panchanga-item" id="thithiCard">
-                        <span class="panchanga-label" data-i18n="thithi">ತಿಥಿ</span>
-                        <span class="panchanga-value" id="thithiValue">-</span>
-                        <span class="panchanga-status" id="thithiStatus"></span>
-                    </div>
-                    <div class="panchanga-item" id="nakshatraCard">
-                        <span class="panchanga-label" data-i18n="nakshatra">ನಕ್ಷತ್ರ</span>
-                        <span class="panchanga-value" id="nakshatraValue">-</span>
-                        <span class="panchanga-status" id="nakshatraStatus"></span>
-                    </div>
-                    <div class="panchanga-item" id="vasaraCard">
-                        <span class="panchanga-label" data-i18n="vasara">ವಾರ</span>
-                        <span class="panchanga-value" id="vasaraValue">-</span>
-                        <span class="panchanga-status" id="vasaraStatus"></span>
-                    </div>
-                </div>
+        <section>
+            <h2 data-label="ekadashi">ಏಕಾದಶಿ</h2>
+            <p class="hint" data-label="ekadashiSub">ಮುಂಬರುವ ಏಕಾದಶಿ ದಿನಗಳು</p>
+            <div class="list" id="ekadashiList"></div>
+        </section>
 
-                <!-- Legend -->
-                <div class="legend">
-                    <div class="legend-item">
-                        <span class="legend-dot uttama"></span>
-                        <span data-i18n="uttamaLeg">ಉತ್ತಮ (3 ಹೊಂದಾಣಿಕೆ)</span>
-                    </div>
-                    <div class="legend-item">
-                        <span class="legend-dot madhyama"></span>
-                        <span data-i18n="madhyamaLeg">ಮಧ್ಯಮ (2 ಹೊಂದಾಣಿಕೆ)</span>
-                    </div>
-                    <div class="legend-item">
-                        <span class="legend-dot adhama"></span>
-                        <span data-i18n="adhamaLeg">ಅಧಮ (1 ಹೊಂದಾಣಿಕೆ)</span>
-                    </div>
-                    <div class="legend-item">
-                        <span class="legend-dot varjya"></span>
-                        <span data-i18n="varjyaLeg">ವರ್ಜ್ಯ (0 ಹೊಂದಾಣಿಕೆ)</span>
-                    </div>
-                </div>
-
-                <!-- Upcoming Auspicious Days -->
-                <div class="upcoming-section">
-                    <h3 class="upcoming-title" data-i18n="upcomingTitle">📅 ಮುಂಬರುವ ಶುಭ ದಿನಗಳು</h3>
-                    <p class="upcoming-subtitle" data-i18n="upcomingSubtitle">ಮುಂದಿನ 15 ದಿನಗಳಲ್ಲಿ ಕ್ಷೌರಕ್ಕೆ ಉತ್ತಮ ದಿನಗಳು</p>
-                    <div class="upcoming-list" id="upcomingList">
-                        <div class="loading-text" data-i18n="loading">ಲೋಡ್ ಆಗುತ್ತಿದೆ...</div>
-                    </div>
-                    <!-- Adhama Days (Collapsible) -->
-                    <details class="adhama-dropdown">
-                        <summary class="adhama-summary" data-i18n="emergencyOptions">⚠️ ತುರ್ತು ಆಯ್ಕೆಗಳು (ಅಧಮ - 1 ಹೊಂದಾಣಿಕೆ)</summary>
-                        <div class="upcoming-list" id="adhamaList">
-                            <div class="loading-text" data-i18n="loading">ಲೋಡ್ ಆಗುತ್ತಿದೆ...</div>
-                        </div>
-                    </details>
-                </div>
-                </div>
-                
-                <!-- Important Dates Tab Content -->
-                <div class="tab-content" id="tab-important">
-                    <div class="important-section">
-                        <h3 class="section-title" data-i18n="importantDatesTitle">🪔 ಮಹತ್ವದ ದಿನಗಳು</h3>
-                        <p class="section-subtitle" data-i18n="importantDatesSubtitle">ಧರ್ಮಶಾಸ್ತ್ರದ ಪ್ರಕಾರ ವಿಶೇಷ ದಿನಗಳು</p>
-                        <div class="important-list" id="importantList">
-                            <div class="loading-text" data-i18n="loading">ಲೋಡ್ ಆಗುತ್ತಿದೆ...</div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Ekadashi Tab Content -->
-                <div class="tab-content" id="tab-ekadashi">
-                    <div class="ekadashi-section">
-                        <h3 class="section-title" data-i18n="ekadashiTitle">🙏 ಏಕಾದಶಿ ತಿಥಿಗಳು</h3>
-                        <p class="section-subtitle" data-i18n="ekadashiSubtitle">ಮುಂಬರುವ ಏಕಾದಶಿ ದಿನಗಳು</p>
-                        <div class="ekadashi-list" id="ekadashiList">
-                            <div class="loading-text" data-i18n="loading">ಲೋಡ್ ಆಗುತ್ತಿದೆ...</div>
-                        </div>
-                    </div>
-                </div>
-        </main>
-
-        <footer class="footer">
-            <p><span data-i18n="source">ಮಾಹಿತಿ ಮೂಲ:</span> <a href="https://srsmatha.org" target="_blank">srsmatha.org</a></p>
+        <footer>
+            <span data-label="source">ಮಾಹಿತಿ ಮೂಲ</span>: <a href="https://srsmatha.org" target="_blank" rel="noopener">srsmatha.org</a>
         </footer>
-    </div>
+    </main>
 
-    <script src="app.js?v=7"></script>
+    <script src="app.js"></script>
     <script>
-        // Register Service Worker for PWA
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/service-worker.js')
-                    .then((registration) => {
-                        console.log('ServiceWorker registered:', registration.scope);
-                    })
-                    .catch((error) => {
-                        console.log('ServiceWorker registration failed:', error);
-                    });
+                navigator.serviceWorker.register('service-worker.js').catch(() => {});
             });
         }
     </script>
