@@ -1,5 +1,5 @@
 // Kshoura PWA Service Worker
-const CACHE_NAME = 'kshoura-v6';
+const CACHE_NAME = 'kshoura-v7';
 const SCOPE = self.registration.scope;
 
 const ASSETS = [
@@ -11,7 +11,8 @@ const ASSETS = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './panchanga-2025.json',
-  './panchanga-2026.json'
+  './panchanga-2026.json',
+  './panchanga-2027.json'
 ];
 
 // Install - cache each asset individually so one missing file can't break install

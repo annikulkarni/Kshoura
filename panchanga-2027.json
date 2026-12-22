@@ -1,0 +1,506 @@
+{
+  "2027-01-01": {
+    "thithi": "Navami",
+    "nakshatra": "Chittaa",
+    "vasara": "Friday"
+  },
+  "2027-01-02": {
+    "thithi": "Dashami",
+    "nakshatra": "Swaati",
+    "vasara": "Saturday"
+  },
+  "2027-01-03": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Vishaaka",
+    "vasara": "Sunday",
+    "dharmashastra": "Saphala Ekadashi"
+  },
+  "2027-01-04": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Anuradha",
+    "vasara": "Monday"
+  },
+  "2027-01-05": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Jyeshtha",
+    "vasara": "Tuesday"
+  },
+  "2027-01-06": {
+    "thithi": "Chaturdashi",
+    "nakshatra": "Moola",
+    "vasara": "Wednesday"
+  },
+  "2027-01-07": {
+    "thithi": "Amavasya",
+    "nakshatra": "Purvaashadha",
+    "vasara": "Thursday",
+    "dharmashastra": "Sri Jitamitra Teerthara Aradhana - Jitamitragadde"
+  },
+  "2027-01-08": {
+    "thithi": "Prathama",
+    "nakshatra": "Purvaashadha",
+    "vasara": "Friday",
+    "dharmashastra": "Sri Sudharmendra Teerthara Aradhana - Mantralaya"
+  },
+  "2027-01-09": {
+    "thithi": "Dvitiya",
+    "nakshatra": "Uttaraashadha",
+    "vasara": "Saturday",
+    "dharmashastra": "Sri Suyameendra Teerthara Aradhana - Mantralaya"
+  },
+  "2027-01-10": {
+    "thithi": "Tritiya",
+    "nakshatra": "Shravana",
+    "vasara": "Sunday"
+  },
+  "2027-01-11": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Dhanishtha",
+    "vasara": "Monday"
+  },
+  "2027-01-12": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Shatabisha",
+    "vasara": "Tuesday"
+  },
+  "2027-01-13": {
+    "thithi": "Panchami",
+    "nakshatra": "Purvaabhaadra",
+    "vasara": "Wednesday"
+  },
+  "2027-01-14": {
+    "thithi": "Shashthi",
+    "nakshatra": "Uttaraabhaadra",
+    "vasara": "Thursday"
+  },
+  "2027-01-15": {
+    "thithi": "Saptami",
+    "nakshatra": "Revathi",
+    "vasara": "Friday",
+    "dharmashastra": "Sankranthi"
+  },
+  "2027-01-16": {
+    "thithi": "Ashtami",
+    "nakshatra": "Ashwini",
+    "vasara": "Saturday"
+  },
+  "2027-01-17": {
+    "thithi": "Navami",
+    "nakshatra": "Bharani",
+    "vasara": "Sunday"
+  },
+  "2027-01-18": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Kruttika",
+    "vasara": "Monday"
+  },
+  "2027-01-19": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Rohini",
+    "vasara": "Tuesday",
+    "dharmashastra": "Putrada Ekadashi"
+  },
+  "2027-01-20": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Mrugashira",
+    "vasara": "Wednesday",
+    "dharmashastra": "Sri Surendra Teerthara Aradhana - Hampi"
+  },
+  "2027-01-21": {
+    "thithi": "Chaturdashi",
+    "nakshatra": "Ardhraa",
+    "vasara": "Thursday"
+  },
+  "2027-01-22": {
+    "thithi": "Hunnime",
+    "nakshatra": "Punarvasu",
+    "vasara": "Friday"
+  },
+  "2027-01-23": {
+    "thithi": "Prathama",
+    "nakshatra": "Pushya",
+    "vasara": "Saturday"
+  },
+  "2027-01-24": {
+    "thithi": "Dvitiya",
+    "nakshatra": "Ashlesha",
+    "vasara": "Sunday"
+  },
+  "2027-01-25": {
+    "thithi": "Tritiya",
+    "nakshatra": "Poorvaphalguni",
+    "vasara": "Monday"
+  },
+  "2027-01-26": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Uttaraphalguni",
+    "vasara": "Tuesday"
+  },
+  "2027-01-27": {
+    "thithi": "Panchami",
+    "nakshatra": "Hasta",
+    "vasara": "Wednesday"
+  },
+  "2027-01-28": {
+    "thithi": "Shashthi",
+    "nakshatra": "Chittaa",
+    "vasara": "Thursday"
+  },
+  "2027-01-29": {
+    "thithi": "Saptami",
+    "nakshatra": "Swaati",
+    "vasara": "Friday",
+    "dharmashastra": "Sri Narahari Teerthara Aradhana - Hampi"
+  },
+  "2027-01-30": {
+    "thithi": "Ashtami",
+    "nakshatra": "Vishaaka",
+    "vasara": "Saturday"
+  },
+  "2027-01-31": {
+    "thithi": "Navami",
+    "nakshatra": "Vishaaka",
+    "vasara": "Sunday"
+  },
+  "2027-02-01": {
+    "thithi": "Dashami",
+    "nakshatra": "Anuradha",
+    "vasara": "Monday"
+  },
+  "2027-02-02": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Jyeshtha",
+    "vasara": "Tuesday",
+    "dharmashastra": "Shattila Ekadashi"
+  },
+  "2027-02-03": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Moola",
+    "vasara": "Wednesday"
+  },
+  "2027-02-04": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Purvaashadha",
+    "vasara": "Thursday"
+  },
+  "2027-02-05": {
+    "thithi": "Chaturdashi",
+    "nakshatra": "Uttaraashadha",
+    "vasara": "Friday"
+  },
+  "2027-02-06": {
+    "thithi": "Amavasya",
+    "nakshatra": "Shravana",
+    "vasara": "Saturday"
+  },
+  "2027-02-07": {
+    "thithi": "Prathama",
+    "nakshatra": "Dhanishtha",
+    "vasara": "Sunday"
+  },
+  "2027-02-08": {
+    "thithi": "Dvitiya",
+    "nakshatra": "Shatabisha",
+    "vasara": "Monday"
+  },
+  "2027-02-09": {
+    "thithi": "Tritiya",
+    "nakshatra": "Purvaabhaadra",
+    "vasara": "Tuesday"
+  },
+  "2027-02-10": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Uttaraabhaadra",
+    "vasara": "Wednesday",
+    "dharmashastra": "Sri Sujayendra Teerthara Aradhana - Mantralaya"
+  },
+  "2027-02-11": {
+    "thithi": "Panchami",
+    "nakshatra": "Revathi",
+    "vasara": "Thursday"
+  },
+  "2027-02-12": {
+    "thithi": "Shashthi",
+    "nakshatra": "Ashwini",
+    "vasara": "Friday"
+  },
+  "2027-02-13": {
+    "thithi": "Saptami",
+    "nakshatra": "Bharani",
+    "vasara": "Saturday",
+    "dharmashastra": "Rathasaptami"
+  },
+  "2027-02-14": {
+    "thithi": "Ashtami",
+    "nakshatra": "Kruttika",
+    "vasara": "Sunday",
+    "dharmashastra": "Bheeshmashtami"
+  },
+  "2027-02-15": {
+    "thithi": "Navami",
+    "nakshatra": "Rohini",
+    "vasara": "Monday",
+    "dharmashastra": "Sri Madhva Navami"
+  },
+  "2027-02-16": {
+    "thithi": "Dashami",
+    "nakshatra": "Mrugashira",
+    "vasara": "Tuesday",
+    "dharmashastra": "Sri Yogeendra Teerthara Aradhana - Srirangam"
+  },
+  "2027-02-17": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Ardhraa",
+    "vasara": "Wednesday",
+    "dharmashastra": "Jaya Ekadashi"
+  },
+  "2027-02-18": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Punarvasu",
+    "vasara": "Thursday"
+  },
+  "2027-02-19": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Pushya",
+    "vasara": "Friday"
+  },
+  "2027-02-20": {
+    "thithi": "Chaturdashi",
+    "nakshatra": "Ashlesha",
+    "vasara": "Saturday"
+  },
+  "2027-02-21": {
+    "thithi": "Prathama",
+    "nakshatra": "Magha",
+    "vasara": "Sunday"
+  },
+  "2027-02-22": {
+    "thithi": "Dvitiya",
+    "nakshatra": "Poorvaphalguni",
+    "vasara": "Monday"
+  },
+  "2027-02-23": {
+    "thithi": "Tritiya",
+    "nakshatra": "Uttaraphalguni",
+    "vasara": "Tuesday"
+  },
+  "2027-02-24": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Hasta",
+    "vasara": "Wednesday"
+  },
+  "2027-02-25": {
+    "thithi": "Panchami",
+    "nakshatra": "Chittaa",
+    "vasara": "Thursday"
+  },
+  "2027-02-26": {
+    "thithi": "Shashthi",
+    "nakshatra": "Swaati",
+    "vasara": "Friday",
+    "dharmashastra": "Sri Supragnendra Teerthara Aradhana - Nanjanagudu"
+  },
+  "2027-02-27": {
+    "thithi": "Saptami",
+    "nakshatra": "Vishaaka",
+    "vasara": "Saturday"
+  },
+  "2027-02-28": {
+    "thithi": "Ashtami",
+    "nakshatra": "Anuradha",
+    "vasara": "Sunday"
+  },
+  "2027-03-01": {
+    "thithi": "Navami",
+    "nakshatra": "Jyeshtha",
+    "vasara": "Monday"
+  },
+  "2027-03-02": {
+    "thithi": "Dashami",
+    "nakshatra": "Moola",
+    "vasara": "Tuesday"
+  },
+  "2027-03-03": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Purvaashadha",
+    "vasara": "Wednesday"
+  },
+  "2027-03-04": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Uttaraashadha",
+    "vasara": "Thursday",
+    "dharmashastra": "Vijaya Ekadashi"
+  },
+  "2027-03-05": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Shravana",
+    "vasara": "Friday"
+  },
+  "2027-03-06": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Dhanishtha",
+    "vasara": "Saturday",
+    "dharmashastra": "Mahashivaratri, Sri Vishnuteertha Aradhana - Madanooru"
+  },
+  "2027-03-07": {
+    "thithi": "Chaturdashi",
+    "nakshatra": "Shatabisha",
+    "vasara": "Sunday"
+  },
+  "2027-03-08": {
+    "thithi": "Amavasya",
+    "nakshatra": "Shatabisha",
+    "vasara": "Monday"
+  },
+  "2027-03-09": {
+    "thithi": "Prathama",
+    "nakshatra": "Purvaabhaadra",
+    "vasara": "Tuesday"
+  },
+  "2027-03-10": {
+    "thithi": "Dvitiya",
+    "nakshatra": "Uttaraabhaadra",
+    "vasara": "Wednesday"
+  },
+  "2027-03-11": {
+    "thithi": "Tritiya",
+    "nakshatra": "Revathi",
+    "vasara": "Thursday"
+  },
+  "2027-03-12": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Ashwini",
+    "vasara": "Friday"
+  },
+  "2027-03-13": {
+    "thithi": "Panchami",
+    "nakshatra": "Bharani",
+    "vasara": "Saturday"
+  },
+  "2027-03-14": {
+    "thithi": "Shashthi",
+    "nakshatra": "Kruttika",
+    "vasara": "Sunday"
+  },
+  "2027-03-15": {
+    "thithi": "Saptami",
+    "nakshatra": "Rohini",
+    "vasara": "Monday"
+  },
+  "2027-03-16": {
+    "thithi": "Ashtami",
+    "nakshatra": "Mrugashira",
+    "vasara": "Tuesday"
+  },
+  "2027-03-17": {
+    "thithi": "Dashami",
+    "nakshatra": "Punarvasu",
+    "vasara": "Wednesday"
+  },
+  "2027-03-18": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Pushya",
+    "vasara": "Thursday",
+    "dharmashastra": "Amalaki Ekadashi"
+  },
+  "2027-03-19": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Ashlesha",
+    "vasara": "Friday"
+  },
+  "2027-03-20": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Magha",
+    "vasara": "Saturday",
+    "dharmashastra": "Sri Dheerendra Teerthara Aradhana - Hosaritti"
+  },
+  "2027-03-21": {
+    "thithi": "Chaturdashi",
+    "nakshatra": "Poorvaphalguni",
+    "vasara": "Sunday"
+  },
+  "2027-03-22": {
+    "thithi": "Hunnime",
+    "nakshatra": "Uttaraphalguni",
+    "vasara": "Monday",
+    "dharmashastra": "Holi"
+  },
+  "2027-03-23": {
+    "thithi": "Prathama",
+    "nakshatra": "Hasta",
+    "vasara": "Tuesday"
+  },
+  "2027-03-24": {
+    "thithi": "Dvitiya",
+    "nakshatra": "Chittaa",
+    "vasara": "Wednesday",
+    "dharmashastra": "Sri Sudheendra Teerthara Aradhana - Navavrundana"
+  },
+  "2027-03-25": {
+    "thithi": "Tritiya",
+    "nakshatra": "Swaati",
+    "vasara": "Thursday"
+  },
+  "2027-03-26": {
+    "thithi": "Chaturthi",
+    "nakshatra": "Vishaaka",
+    "vasara": "Friday"
+  },
+  "2027-03-27": {
+    "thithi": "Panchami",
+    "nakshatra": "Anuradha",
+    "vasara": "Saturday",
+    "dharmashastra": "Sri Suyateendra Teerthara Aradhana - Mantralaya"
+  },
+  "2027-03-28": {
+    "thithi": "Shashthi",
+    "nakshatra": "Jyeshtha",
+    "vasara": "Sunday"
+  },
+  "2027-03-29": {
+    "thithi": "Saptami",
+    "nakshatra": "Moola",
+    "vasara": "Monday"
+  },
+  "2027-03-30": {
+    "thithi": "Ashtami",
+    "nakshatra": "Purvaashadha",
+    "vasara": "Tuesday"
+  },
+  "2027-03-31": {
+    "thithi": "Navami",
+    "nakshatra": "Uttaraashadha",
+    "vasara": "Wednesday"
+  },
+  "2027-04-01": {
+    "thithi": "Dashami",
+    "nakshatra": "Uttaraashadha",
+    "vasara": "Thursday"
+  },
+  "2027-04-02": {
+    "thithi": "Ekadashi",
+    "nakshatra": "Shravana",
+    "vasara": "Friday",
+    "dharmashastra": "Papavimochini Ekadashi"
+  },
+  "2027-04-03": {
+    "thithi": "Dwadashi",
+    "nakshatra": "Dhanishtha",
+    "vasara": "Saturday"
+  },
+  "2027-04-04": {
+    "thithi": "Trayodashi",
+    "nakshatra": "Shatabisha",
+    "vasara": "Sunday"
+  },
+  "2027-04-05": {
+    "thithi": "Chaturdashi",
+    "nakshatra": "Purvaabhaadra",
+    "vasara": "Monday"
+  },
+  "2027-04-06": {
+    "thithi": "Amavasya",
+    "nakshatra": "Uttaraabhaadra",
+    "vasara": "Tuesday"
+  }
+}

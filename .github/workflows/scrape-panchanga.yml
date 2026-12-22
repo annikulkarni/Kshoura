@@ -1,19 +1,23 @@
 # Automatic Panchanga Scraper
-# Checks daily after Ugadi (March 15-31) for new year's data
-# Once data is found and scraped, it won't run again until next year
+# In December the source already publishes Jan-Apr of the next calendar year.
+# Around Ugadi (March-April) it publishes the rest of the current year.
+# Once a year's file is complete, scraping for it is skipped.
 
 name: Scrape Panchanga Data
 
 on:
-  # Check daily from March 15-31 for new data
+  # December: next calendar year's Jan-Apr panchanga is already published
+  # March/April: rest of the current calendar year is published around Ugadi
   schedule:
-    - cron: '0 6 15-31 3 *'  # 6 AM UTC daily from March 15-31
+    - cron: '0 6 15-31 12 *'  # 6 AM UTC daily, Dec 15-31 (next year)
+    - cron: '0 6 15-31 3 *'   # 6 AM UTC daily, Mar 15-31 (current year)
+    - cron: '0 6 1-15 4 *'    # 6 AM UTC daily, Apr 1-15 (current year, Ugadi in April)
   
   # Allow manual trigger
   workflow_dispatch:
     inputs:
       year:
-        description: 'Year to scrape (defaults to next year)'
+        description: 'Year to scrape (defaults to next year in December, otherwise current year)'
         required: false
         type: string
       force:
@@ -38,9 +42,15 @@ jobs:
           if [ -n "${{ github.event.inputs.year }}" ]; then
             echo "year=${{ github.event.inputs.year }}" >> $GITHUB_OUTPUT
           else
-            # Next year's panchanga (e.g., if running in March 2026, scrape 2027)
-            NEXT_YEAR=$(($(date +%Y) + 1))
-            echo "year=$NEXT_YEAR" >> $GITHUB_OUTPUT
+            # In December scrapes next calendar year; otherwise scrapes current year
+            # (e.g., Dec 2026 -> 2027, Mar 2027 -> 2027)
+            YEAR=$(date +%Y)
+            MONTH=$(date +%-m)
+            if [ "$MONTH" = "12" ]; then
+              echo "year=$((YEAR + 1))" >> $GITHUB_OUTPUT
+            else
+              echo "year=$YEAR" >> $GITHUB_OUTPUT
+            fi
           fi
       
       - name: Check if data already exists
